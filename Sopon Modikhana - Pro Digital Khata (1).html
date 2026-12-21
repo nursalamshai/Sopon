@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>স্বপন মুদিখানা | Sopon Modikhana</title>
+    <meta id="meta-theme-color" name="theme-color" content="#047857">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sopon Modikhana">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23047857'/%3E%3Crect x='10' y='10' width='80' height='80' rx='16' fill='none' stroke='%23f59e0b' stroke-width='4'/%3E%3Ctext x='50' y='64' font-family='sans-serif' font-size='46' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3Eস্ব%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== THEME DESIGN TOKENS ==================== */
+        :root, [data-theme="emerald"] {
+            --bg-outer: #e2e8f0;
+            --bg-app: #f0fdf4;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-chip: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-col: #e2e8f0;
+            --hdr-start: #059669;
+            --hdr-end: #047857;
+            --mah-start: #1e3a8a;
+            --mah-end: #312e81;
+            --accent: #047857;
+            --accent-soft: #ecfdf5;
+            --accent-text: #047857;
+            --gold: #f59e0b;
+            --nav-bg: #ffffff;
+            --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="royal"] {
+            --bg-outer: #ede3d5;
+            --bg-app: #fdf8f0;
+            --bg-card: #ffffff;
+            --bg-subtle: #fffbeb;
+            --bg-chip: #fef3c7;
+            --text-main: #291515;
+            --text-muted: #785a46;
+            --border-col: #f3d9a4;
+            --hdr-start: #7f1d1d;
+            --hdr-end: #991b1b;
+            --mah-start: #4c1d95;
+            --mah-end: #1e3a8a;
+            --accent: #991b1b;
+            --accent-soft: #fef2f2;
+            --accent-text: #991b1b;
+            --gold: #d97706;
+            --nav-bg: #fffdf9;
+            --shadow-card: 0 3px 14px rgba(127, 29, 29, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-outer: #020617;
+            --bg-app: #0b1120;
+            --bg-card: #1e293b;
+            --bg-subtle: #0f172a;
+            --bg-chip: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-col: #334155;
+            --hdr-start: #0f172a;
+            --hdr-end: #064e3b;
+            --mah-start: #1e1b4b;
+            --mah-end: #172554;
+            --accent: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --accent-text: #34d399;
+            --gold: #fbbf24;
+            --nav-bg: #0f172a;
+            --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ==================== BASE & THEME-AWARE CLASSES ==================== */
+        body {
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .t-app { background-color: var(--bg-app); color: var(--text-main); }
+        .t-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-col);
+            box-shadow: var(--shadow-card);
+        }
+        .t-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-col); }
+        .t-chip { background-color: var(--bg-chip); color: var(--text-main); }
+        .t-text { color: var(--text-main); }
+        .t-muted { color: var(--text-muted); }
+        .t-border { border-color: var(--border-col); }
+        .t-accent-bg { background-color: var(--accent); color: #ffffff; }
+        .t-accent-text { color: var(--accent-text); }
+        .t-nav { background-color: var(--nav-bg); border-top: 1px solid var(--border-col); }
+        .t-input {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-col);
+            color: var(--text-main);
+        }
+        .t-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+        .t-input::placeholder { color: var(--text-muted); }
+
+        .hdr-theme { background: linear-gradient(135deg, var(--hdr-start) 0%, var(--hdr-end) 100%); }
+        .hdr-mahajan { background: linear-gradient(135deg, var(--mah-start) 0%, var(--mah-end) 100%); }
+
+        [data-theme="dark"] .dk-red-box { background-color: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.35); }
+        [data-theme="dark"] .dk-green-box { background-color: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.35); }
+        [data-theme="dark"] .dk-amber-box { background-color: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.35); }
+        [data-theme="dark"] .dk-indigo-box { background-color: rgba(99, 102, 241, 0.18); border-color: rgba(129, 140, 248, 0.35); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+            70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .pulse-gold { animation: pulseGold 2.4s infinite; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MOBILE-FIRST APP CONTAINER -->
+    <div id="app-shell" class="max-w-md mx-auto min-h-screen t-app shadow-2xl relative pb-24 flex flex-col transition-colors duration-300">
+
+        <!-- STICKY TOP HEADER -->
+        <header id="app-header" class="sticky top-0 z-30 hdr-theme text-white px-3.5 py-3 shadow-md transition-all duration-300">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Shop Logo + Name + Sync Dot -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 border border-amber-300/70 flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 id="hdr-title" class="text-[17px] font-bold leading-tight truncate">স্বপন মুদিখানা</h1>
+                            <button onclick="switchTab('settings')" id="hdr-sync-pill" title="Cloud Sync Status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] font-bold shrink-0">
+                                <span id="hdr-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                                <span id="hdr-sync-text">Offline</span>
+                            </button>
+                        </div>
+                        <p id="hdr-sub" class="text-[11px] text-white/85 font-medium truncate">Bahauddin Sekh • 91723 80652</p>
+                    </div>
+                </div>
+
+                <!-- Header Quick Utilities -->
+                <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openInstallModal()" id="hdr-install-btn" title="Install App" class="px-2 h-8 rounded-xl bg-white/20 border border-white/30 text-white text-[10px] font-extrabold flex items-center gap-1 active:scale-95 transition">
+                        <span>📲</span><span data-i18n="installShort">ইনস্টল</span>
+                    </button>
+                    <button onclick="openCalcModal()" title="Calculator" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 transition">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
+                    </button>
+                    <button onclick="openVoiceEntryModal()" title="Voice Entry" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 transition">
+                        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                    <button onclick="openVoiceReportModal()" title="Voice Report" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center active:scale-95 transition pulse-gold">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </button>
+                    <button onclick="toggleLanguage()" id="lang-btn" class="px-2 h-8 rounded-xl bg-amber-400 text-slate-900 text-[11px] font-extrabold active:scale-95 transition shadow-sm">
+                        EN
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== TAB 1: KHATA (খাতা) ==================== -->
+        <main id="tab-khata" class="tab-view flex-1 px-3.5 pt-3.5 space-y-3">
+
+            <!-- Top Segmented Pill Switcher -->
+            <div class="t-card p-1 rounded-2xl grid grid-cols-2 gap-1">
+                <button onclick="setKhataMode('customer')" id="seg-cust" class="py-2.5 rounded-xl text-xs font-extrabold t-accent-bg shadow-sm transition flex items-center justify-center gap-1.5">
+                    <span>👤</span><span data-i18n="segCust">কাস্টমার (খদ্দের)</span>
+                </button>
+                <button onclick="setKhataMode('mahajan')" id="seg-mah" class="py-2.5 rounded-xl text-xs font-extrabold t-muted transition flex items-center justify-center gap-1.5">
+                    <span>🚚</span><span data-i18n="segMah">মহাজন (পাইকারি)</span>
+                </button>
+            </div>
+
+            <!-- CUSTOMER SECTION -->
+            <div id="view-customer" class="space-y-3">
+                <div class="t-card rounded-2xl p-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl bg-red-50/80 border border-red-200/70 dk-red-box">
+                            <div class="text-[11px] font-bold text-red-600" data-i18n="totDue">মোট বাকি (পাবো)</div>
+                            <div id="cust-sum-due" class="text-xl font-extrabold text-red-600 mt-0.5">₹0</div>
+                            <button id="cust-red-badge" onclick="setCustFilter('overdue')" class="hidden mt-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-bold"></button>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/70 dk-green-box">
+                            <div class="text-[11px] font-bold text-emerald-600" data-i18n="totPaid">মোট জমা (আদায়)</div>
+                            <div id="cust-sum-paid" class="text-xl font-extrabold text-emerald-600 mt-0.5">₹0</div>
+                            <div id="cust-count-txt" class="text-[10px] font-semibold t-muted mt-1">0 জন খদ্দের</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search + Filter Pills -->
+                <div class="space-y-2">
+                    <div class="relative">
+                        <svg class="w-4 h-4 t-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="cust-search" oninput="renderCustomers()" placeholder="নাম, বাবার নাম/পাড়া বা ফোন খুঁজুন..." class="w-full pl-10 pr-3 py-2.5 t-card rounded-xl text-sm t-text focus:outline-none">
+                    </div>
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                        <button onclick="setCustFilter('all')" id="cf-all" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-accent-bg whitespace-nowrap" data-i18n="fAll">সব</button>
+                        <button onclick="setCustFilter('due')" id="cf-due" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-card t-muted whitespace-nowrap" data-i18n="fDue">বাকি আছে</button>
+                        <button onclick="setCustFilter('overdue')" id="cf-overdue" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-card text-red-500 whitespace-nowrap" data-i18n="fRed">লাল তালিকা (&gt;১৫ দিন)</button>
+                        <button onclick="setCustFilter('settled')" id="cf-settled" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-card t-muted whitespace-nowrap" data-i18n="fSettled">পরিশোধ</button>
+                    </div>
+                </div>
+
+                <div id="cust-list" class="space-y-2.5 pb-16"></div>
+            </div>
+
+            <!-- MAHAJAN (SUPPLIER) SECTION -->
+            <div id="view-mahajan" class="hidden space-y-3">
+                <div class="hdr-mahajan text-white rounded-2xl p-4 shadow-md border border-amber-400/40 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[10px] font-bold" data-i18n="mahBadge">পাইকারি মহাজনের খাতা</span>
+                        <span id="mah-count-txt" class="text-[11px] text-indigo-100 font-semibold">0 জন মহাজন</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                            <div class="text-[11px] text-amber-200 font-semibold" data-i18n="mahPayable">মহাজনকে দিতে হবে</div>
+                            <div id="mah-sum-payable" class="text-xl font-extrabold text-amber-300 mt-0.5">₹0</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                            <div class="text-[11px] text-emerald-200 font-semibold" data-i18n="mahPaid">মহাজনকে দিয়েছি</div>
+                            <div id="mah-sum-paid" class="text-xl font-extrabold text-emerald-300 mt-0.5">₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="relative">
+                        <svg class="w-4 h-4 t-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="mah-search" oninput="renderMahajans()" placeholder="মহাজনের নাম, বাজার বা ফোন খুঁজুন..." class="w-full pl-10 pr-3 py-2.5 t-card rounded-xl text-sm t-text focus:outline-none">
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="setMahFilter('all')" id="mf-all" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1e3a8a] text-white" data-i18n="fAll">সব</button>
+                        <button onclick="setMahFilter('payable')" id="mf-payable" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-card t-muted" data-i18n="fPayable">দিতে হবে</button>
+                        <button onclick="setMahFilter('settled')" id="mf-settled" class="px-3 py-1.5 rounded-full text-[11px] font-bold t-card t-muted" data-i18n="fSettled">পরিশোধ</button>
+                    </div>
+                </div>
+
+                <div id="mah-list" class="space-y-2.5 pb-16"></div>
+            </div>
+
+            <!-- Floating Add Button -->
+            <button id="khata-fab" onclick="handleKhataFab()" class="fixed bottom-20 right-4 md:right-[calc(50%-210px)] z-20 px-4 py-3 rounded-2xl t-accent-bg shadow-xl flex items-center gap-1.5 text-xs font-extrabold active:scale-95 transition">
+                <span class="text-base leading-none">+</span>
+                <span id="khata-fab-lbl" data-i18n="addCustBtn">নতুন খদ্দের</span>
+            </button>
+        </main>
+
+        <!-- ==================== TAB 2: CASH (নগদ) ==================== -->
+        <main id="tab-cash" class="tab-view hidden flex-1 px-3.5 pt-3.5 space-y-3.5">
+            <div class="grid grid-cols-3 gap-2">
+                <div class="t-card rounded-2xl p-3 text-center">
+                    <div class="text-[10px] font-bold text-emerald-600" data-i18n="todaySale">আজকের নগদ বিক্রি</div>
+                    <div id="cash-today-sale" class="text-base font-extrabold text-emerald-600 mt-1">₹0</div>
+                </div>
+                <div class="t-card rounded-2xl p-3 text-center">
+                    <div class="text-[10px] font-bold text-red-500" data-i18n="todayExp">আজকের খরচ</div>
+                    <div id="cash-today-exp" class="text-base font-extrabold text-red-500 mt-1">₹0</div>
+                </div>
+                <div class="hdr-theme text-white rounded-2xl p-3 shadow text-center">
+                    <div class="text-[10px] font-bold text-white/85" data-i18n="netCash">হাতে নগদ</div>
+                    <div id="cash-net-hand" class="text-base font-extrabold text-amber-300 mt-1">₹0</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openCashModal('sale')" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm active:scale-95 transition" data-i18n="btnCashSale">+ নগদ বিক্রি</button>
+                <button onclick="openCashModal('expense')" class="py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm shadow-sm active:scale-95 transition" data-i18n="btnCashExp">- দোকান খরচ</button>
+            </div>
+
+            <div class="t-card rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                <div class="flex gap-1.5">
+                    <button onclick="setCashTypeFilter('all')" id="cashf-all" class="px-2.5 py-1 rounded-lg t-accent-bg text-[11px] font-bold" data-i18n="fAll">সব</button>
+                    <button onclick="setCashTypeFilter('sale')" id="cashf-sale" class="px-2.5 py-1 rounded-lg t-chip text-[11px] font-bold" data-i18n="fSale">বিক্রি</button>
+                    <button onclick="setCashTypeFilter('expense')" id="cashf-expense" class="px-2.5 py-1 rounded-lg t-chip text-[11px] font-bold" data-i18n="fExp">খরচ</button>
+                </div>
+                <div class="flex items-center gap-1">
+                    <input type="date" id="cash-date-filter" onchange="renderCash()" class="t-input rounded-lg px-2 py-1 text-[11px] font-bold">
+                    <button onclick="clearCashDate()" class="px-2 py-1 rounded-lg t-chip text-[10px] font-bold">✕</button>
+                </div>
+            </div>
+
+            <div id="cash-list" class="space-y-2 pb-6"></div>
+        </main>
+
+        <!-- ==================== TAB 3: REPORTS & WEEKLY REMINDER (রিপোর্ট) ==================== -->
+        <main id="tab-report" class="tab-view hidden flex-1 px-3.5 pt-3.5 space-y-3.5 pb-6">
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <h2 class="text-sm font-bold t-text" data-i18n="repOverview">মাসিক হিসাব ও রিপোর্ট</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-xl bg-red-50/80 border border-red-200/70 dk-red-box">
+                        <div class="text-[10px] font-bold text-red-600" data-i18n="repUdhaar">খদ্দেরের বাকি</div>
+                        <div id="rep-udhaar" class="text-lg font-extrabold text-red-600">₹0</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/70 dk-green-box">
+                        <div class="text-[10px] font-bold text-emerald-600" data-i18n="repCollect">মোট আদায়</div>
+                        <div id="rep-collect" class="text-lg font-extrabold text-emerald-600">₹0</div>
+                    </div>
+                    <div class="p-3 rounded-xl t-subtle">
+                        <div class="text-[10px] font-bold t-muted" data-i18n="repCash">নগদ (হাতে)</div>
+                        <div id="rep-cash" class="text-lg font-extrabold t-text">₹0</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200/70 dk-indigo-box">
+                        <div class="text-[10px] font-bold text-indigo-600" data-i18n="repMah">মহাজনকে দিতে হবে</div>
+                        <div id="rep-mah" class="text-lg font-extrabold text-indigo-600">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <h3 class="text-xs font-bold t-text" data-i18n="repChartTitle">বাকি বনাম আদায় (Due vs Collection)</h3>
+                <div id="rep-bar-chart" class="space-y-2.5"></div>
+            </div>
+
+            <div class="t-card rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-red-500" data-i18n="repTop5">শীর্ষ ৫ বাকি খদ্দের (Top 5 Due)</h3>
+                <div id="rep-top5" class="space-y-2"></div>
+            </div>
+
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xs font-bold text-amber-600" data-i18n="weeklyTitle">💬 সাপ্তাহিক WhatsApp রিমাইন্ডার</h3>
+                        <p id="weekly-day-sub" class="text-[11px] t-muted font-semibold">প্রতি রবিবার</p>
+                    </div>
+                    <select id="rep-rem-day" onchange="changeReminderDay(this.value)" class="t-input rounded-lg px-2 py-1 text-[11px] font-bold">
+                        <option value="0">রবিবার</option>
+                        <option value="1">সোমবার</option>
+                        <option value="2">মঙ্গলবার</option>
+                        <option value="3">বুধবার</option>
+                        <option value="4">বৃহস্পতিবার</option>
+                        <option value="5">শুক্রবার</option>
+                        <option value="6">শনিবার</option>
+                    </select>
+                </div>
+                <div id="weekly-queue" class="space-y-2"></div>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 4: CARD & UPI QR (কার্ড) ==================== -->
+        <main id="tab-card" class="tab-view hidden flex-1 px-3.5 pt-3.5 space-y-3.5 pb-6">
+            <div class="rounded-3xl hdr-theme text-white p-5 shadow-xl border-2 border-amber-400/70 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-amber-400/15"></div>
+                <div class="relative z-10 space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="text-[10px] font-bold text-amber-300 uppercase tracking-wider">Digital Visiting Card</div>
+                            <h2 id="vc-bn" class="text-2xl font-extrabold mt-0.5">স্বপন মুদিখানা</h2>
+                            <div id="vc-en" class="text-xs font-semibold text-white/85">Sopon Modikhana</div>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-xl shadow">স্ব</div>
+                    </div>
+                    <div class="pt-3 border-t border-white/20 space-y-1 text-xs">
+                        <div class="font-bold text-amber-200" id="vc-owner">প্রোঃ Bahauddin Sekh</div>
+                        <div id="vc-phone">📞 91723 80652</div>
+                        <div class="text-white/90" id="vc-addr">📍 Mukhlishpur, Kathia Road, Murarai, Birbhum</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="downloadVisitingCardPNG()" class="py-3 rounded-xl t-accent-bg text-xs font-bold shadow-sm active:scale-95 transition" data-i18n="dlCard">📥 কার্ড ডাউনলোড (PNG)</button>
+                <button onclick="shareVisitingCardWA()" class="py-3 rounded-xl bg-green-600 text-white text-xs font-bold shadow-sm active:scale-95 transition" data-i18n="shareCard">💬 WhatsApp-এ শেয়ার</button>
+            </div>
+
+            <div class="t-card rounded-2xl p-4 space-y-3 text-center">
+                <h3 class="text-sm font-bold t-text" data-i18n="upiTitle">UPI পেমেন্ট QR কোড</h3>
+                <div class="flex gap-2">
+                    <input type="text" id="card-upi-in" placeholder="UPI ID (যেমন: 9172380652@upi)" class="flex-1 px-3 py-2 t-input rounded-xl text-xs font-bold">
+                    <button onclick="saveCardUpi()" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold active:scale-95 transition" data-i18n="saveBtn">সেভ</button>
+                </div>
+                <div id="upi-qr-box" class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-dashed border-slate-300 min-h-[180px]"></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openFullscreenQR()" class="py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold active:scale-95 transition" data-i18n="fullQrBtn">🔍 বড় করে QR দেখুন</button>
+                    <button onclick="copyUpiId()" class="py-2.5 rounded-xl t-chip text-xs font-bold active:scale-95 transition" data-i18n="copyUpiBtn">📋 UPI ID কপি</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 5: SETTINGS (সেটিং) ==================== -->
+        <main id="tab-settings" class="tab-view hidden flex-1 px-3.5 pt-3.5 space-y-3.5 pb-8">
+
+            <!-- PROMINENT THEME SETTINGS CARD (3 GORGEOUS THEMES) -->
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-extrabold t-text" data-i18n="themeTitle">🎨 থিম সেটিং (Theme)</h3>
+                        <p class="text-[11px] t-muted" data-i18n="themeSub">আপনার পছন্দের রঙ বেছে নিন</p>
+                    </div>
+                    <span id="active-theme-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold t-accent-bg">এমেরাল্ড</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <!-- Theme 1: Emerald Classic -->
+                    <button onclick="setTheme('emerald')" id="theme-tile-emerald" class="relative p-2.5 rounded-2xl border-2 text-left transition active:scale-95 bg-[#f0fdf4] text-slate-900">
+                        <span class="theme-check hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#047857] text-white text-[9px] font-extrabold flex items-center justify-center">✓</span>
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="w-4 h-4 rounded-full bg-[#059669] border border-white shadow-sm"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#f59e0b] border border-white shadow-sm"></span>
+                            <span class="w-4 h-4 rounded-full bg-white border border-slate-200"></span>
+                        </div>
+                        <div class="text-[11px] font-extrabold leading-tight">🌿 এমেরাল্ড ফ্রেশ</div>
+                        <div class="text-[9px] text-slate-500 font-semibold mt-0.5">Emerald Classic</div>
+                    </button>
+
+                    <!-- Theme 2: Royal Maroon & Gold -->
+                    <button onclick="setTheme('royal')" id="theme-tile-royal" class="relative p-2.5 rounded-2xl border-2 text-left transition active:scale-95 bg-[#fdf8f0] text-[#291515]">
+                        <span class="theme-check hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#991b1b] text-white text-[9px] font-extrabold flex items-center justify-center">✓</span>
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="w-4 h-4 rounded-full bg-[#7f1d1d] border border-white shadow-sm"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#d97706] border border-white shadow-sm"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#fffbeb] border border-amber-200"></span>
+                        </div>
+                        <div class="text-[11px] font-extrabold leading-tight">👑 রয়্যাল সোনালি</div>
+                        <div class="text-[9px] text-amber-900/70 font-semibold mt-0.5">Maroon & Gold</div>
+                    </button>
+
+                    <!-- Theme 3: Midnight Dark Pro -->
+                    <button onclick="setTheme('dark')" id="theme-tile-dark" class="relative p-2.5 rounded-2xl border-2 text-left transition active:scale-95 bg-[#0b1120] text-slate-100">
+                        <span class="theme-check hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#10b981] text-slate-950 text-[9px] font-extrabold flex items-center justify-center">✓</span>
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="w-4 h-4 rounded-full bg-[#0f172a] border border-slate-500"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#10b981] border border-slate-700"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#fbbf24] border border-slate-700"></span>
+                        </div>
+                        <div class="text-[11px] font-extrabold leading-tight">🌙 মিডনাইট ডার্ক</div>
+                        <div class="text-[9px] text-slate-400 font-semibold mt-0.5">Dark Mode Pro</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- App Install Card -->
+            <div id="set-install-card" class="t-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="text-xs font-extrabold t-text" data-i18n="installTitle">📲 অ্যাপ ইনস্টল করুন</div>
+                    <div class="text-[10px] t-muted font-semibold" data-i18n="installSub">হোম স্ক্রিনে ফুল-স্ক্রিন অ্যাপ হিসেবে চালান</div>
+                </div>
+                <button onclick="openInstallModal()" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-extrabold shadow-sm shrink-0 active:scale-95 transition" data-i18n="installShort">ইনস্টল</button>
+            </div>
+
+            <!-- Shop Profile & UPI -->
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <h3 class="text-sm font-bold t-text" data-i18n="setShop">দোকানের তথ্য ও UPI</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold t-muted">দোকানের নাম (বাংলা)</label>
+                        <input type="text" id="set-bn" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold t-muted">Shop Name (English)</label>
+                        <input type="text" id="set-en" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold t-muted">মালিকের নাম</label>
+                        <input type="text" id="set-owner" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold t-muted">ফোন / WhatsApp</label>
+                        <input type="text" id="set-phone" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold t-muted">ঠিকানা</label>
+                    <input type="text" id="set-addr" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold t-muted">UPI ID</label>
+                    <input type="text" id="set-upi" placeholder="9172380652@upi" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                </div>
+                <button onclick="saveShopProfile()" class="w-full py-2.5 rounded-xl t-accent-bg text-xs font-bold active:scale-95 transition" data-i18n="saveProfile">তথ্য সেভ করুন</button>
+            </div>
+
+            <!-- 8 PM Auto Voice Report -->
+            <div class="t-card rounded-2xl p-4 space-y-3">
+                <h3 class="text-sm font-bold t-text" data-i18n="setVoice">🔊 রাত ৮টার অটো ভয়েস রিপোর্ট</h3>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold t-text">রাত ৮টায় অটো ভয়েস চালু</div>
+                        <div class="text-[10px] t-muted">স্বপন ভাইকে ইজ্জতের সাথে আজকের হিসাব শোনাবে</div>
+                    </div>
+                    <input type="checkbox" id="set-auto-voice" onchange="saveVoiceSettings()" class="w-5 h-5 accent-emerald-600">
+                </div>
+                <button onclick="openVoiceReportModal()" class="w-full py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 text-xs font-bold">🔊 এখনই ভয়েস রিপোর্ট শুনুন</button>
+            </div>
+
+            <!-- 4-Digit PIN Security -->
+            <div class="t-card rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-sm font-bold t-text" data-i18n="setPin">🔒 নিরাপত্তা (4-Digit PIN লক)</h3>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold t-text">PIN লক চালু করুন</div>
+                        <div class="text-[10px] t-muted">অ্যাপ খোলার সময় ৪ সংখ্যার PIN চাইবে</div>
+                    </div>
+                    <input type="checkbox" id="set-pin-on" onchange="togglePinSetting()" class="w-5 h-5 accent-emerald-600">
+                </div>
+                <button onclick="openSetPinModal()" class="w-full py-2 rounded-xl t-chip text-xs font-bold">🔑 PIN সেট / পরিবর্তন করুন</button>
+            </div>
+
+            <!-- Cloud Sync (Firebase - Optional) -->
+            <div class="t-card rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-text">☁️ ক্লাউড সিঙ্ক (Firebase)</h3>
+                    <span id="set-sync-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 text-[10px] font-bold">লোকাল সেভ</span>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold t-muted">Shop Sync Code</label>
+                    <div class="flex gap-2 mt-1">
+                        <input type="text" id="set-sync-code" class="flex-1 px-3 py-2 t-input rounded-xl text-xs font-bold">
+                        <button onclick="saveSyncCode()" class="px-3 py-2 rounded-xl t-accent-bg text-xs font-bold">সেভ</button>
+                    </div>
+                </div>
+                <button onclick="triggerManualSync()" class="w-full py-2.5 rounded-xl t-subtle t-accent-text text-xs font-bold">🔄 এখনই সিঙ্ক করুন (Sync Now)</button>
+            </div>
+
+            <!-- Data Backup & Restore -->
+            <div class="t-card rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-sm font-bold t-text" data-i18n="setBackup">💾 ডাটা ব্যাকআপ ও রিস্টোর</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportBackupJSON()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">📤 ব্যাকআপ (JSON)</button>
+                    <label class="py-2.5 rounded-xl bg-indigo-700 text-white text-xs font-bold text-center cursor-pointer">
+                        📥 রিস্টোর (JSON)
+                        <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+                <button onclick="confirmClearDemo()" class="w-full py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-bold">🗑️ ডেমো ডাটা মুছুন / নতুন খাতা</button>
+            </div>
+
+            <!-- Developer Branding Footer Card -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between gap-2.5 shadow-md border border-slate-700">
+                <div class="min-w-0">
+                    <div class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">Developed By</div>
+                    <div id="dev-name-txt" class="text-sm font-extrabold truncate">NUR SSK • Noori Bazaar Online</div>
+                    <div id="dev-wa-txt" class="text-[11px] text-slate-300 truncate"></div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="contactDevWA()" class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-bold">💬 WA</button>
+                    <button onclick="openDevEditModal()" title="Edit Branding" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">✎</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- FIXED BOTTOM NAVIGATION (5 TABS) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 t-nav px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+            <button onclick="switchTab('khata')" id="nav-khata" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-accent-text font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="text-[10px]" data-i18n="navKhata">খাতা</span>
+            </button>
+            <button onclick="switchTab('cash')" id="nav-cash" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-muted font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                <span class="text-[10px]" data-i18n="navCash">নগদ</span>
+            </button>
+            <button onclick="switchTab('report')" id="nav-report" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-muted font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="text-[10px]" data-i18n="navReport">রিপোর্ট</span>
+            </button>
+            <button onclick="switchTab('card')" id="nav-card" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-muted font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span class="text-[10px]" data-i18n="navCard">কার্ড</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-muted font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="text-[10px]" data-i18n="navSettings">সেটিং</span>
+            </button>
+        </nav>
+
+        <!-- ==================== MODALS ==================== -->
+
+        <!-- Add/Edit Person Modal -->
+        <div id="modal-person" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="t-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[92vh] overflow-y-auto shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 id="mp-title" class="text-base font-bold t-accent-text">নতুন খদ্দের</h3>
+                    <button onclick="closeModal('modal-person')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <form onsubmit="savePersonForm(event)" class="space-y-3">
+                    <input type="hidden" id="mp-kind">
+                    <input type="hidden" id="mp-id">
+                    <div class="flex items-center gap-3 t-subtle p-3 rounded-2xl">
+                        <div id="mp-photo-prev" class="w-14 h-14 rounded-full bg-emerald-500/20 t-accent-text font-bold text-xl flex items-center justify-center overflow-hidden shrink-0">👤</div>
+                        <div class="flex-1 flex flex-wrap gap-1.5">
+                            <label class="px-3 py-1.5 rounded-xl t-accent-bg text-xs font-bold cursor-pointer">
+                                📷 ছবি তুলুন / বাছুন
+                                <input type="file" accept="image/*" capture="user" onchange="handlePhotoCompress(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="clearTempPhoto()" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-bold">মুছুন</button>
+                        </div>
+                    </div>
+                    <input type="text" id="mp-name" required placeholder="নাম *" class="w-full px-3.5 py-2.5 t-input rounded-xl text-sm font-semibold">
+                    <input type="text" id="mp-para" placeholder="বাবার নাম / পাড়া বা বাজার" class="w-full px-3.5 py-2.5 t-input rounded-xl text-sm">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="tel" id="mp-phone" placeholder="ফোন নম্বর" class="w-full px-3 py-2.5 t-input rounded-xl text-sm">
+                        <input type="number" id="mp-opening" min="0" step="any" placeholder="আগের বাকি (₹)" class="w-full px-3 py-2.5 t-input rounded-xl text-sm font-bold">
+                    </div>
+                    <button type="submit" id="mp-submit" class="w-full py-3 rounded-xl t-accent-bg text-sm font-bold shadow-md">সেভ করুন</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Full Ledger Detail Modal -->
+        <div id="modal-detail" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="t-app w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border t-border">
+                <div id="md-header" class="hdr-theme text-white px-4 py-3.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="md-avatar" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold overflow-hidden shrink-0"></div>
+                        <div class="min-w-0">
+                            <h3 id="md-name" class="text-base font-bold truncate"></h3>
+                            <p id="md-sub" class="text-[11px] text-white/80 truncate"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <a id="md-call" href="#" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-xs">📞</a>
+                        <button onclick="openEditActivePerson()" class="px-2.5 py-1.5 rounded-xl bg-white/15 text-xs font-bold">এডিট</button>
+                        <button onclick="deleteActivePerson()" class="w-8 h-8 rounded-xl bg-red-500/40 text-xs">🗑️</button>
+                        <button onclick="closeModal('modal-detail')" class="w-8 h-8 rounded-xl bg-white/15 font-bold">✕</button>
+                    </div>
+                </div>
+                <div class="t-card px-4 py-3 border-b t-border flex items-center justify-between gap-2">
+                    <div>
+                        <div id="md-bal-lbl" class="text-[10px] t-muted font-bold">বর্তমান হিসাব</div>
+                        <div id="md-bal-val" class="text-xl font-extrabold text-red-500">₹0</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="openReceiptPNG(activeDetailKind, activeDetailId)" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">🧾 পাকা বিল</button>
+                        <button onclick="sendWhatsAppPerson(activeDetailKind, activeDetailId)" class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-bold">💬 WA</button>
+                    </div>
+                </div>
+                <div id="md-tx-list" class="flex-1 overflow-y-auto p-3.5 space-y-2"></div>
+                <div class="t-card p-3.5 border-t t-border grid grid-cols-2 gap-2.5">
+                    <button id="md-btn-plus" class="py-3 rounded-xl bg-red-600 text-white text-sm font-bold">+ বাকি</button>
+                    <button id="md-btn-minus" class="py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">+ জমা</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Transaction Entry Modal -->
+        <div id="modal-tx" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="t-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 id="tx-title" class="text-base font-bold t-text">এন্ট্রি</h3>
+                    <button onclick="closeModal('modal-tx')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <form onsubmit="saveTxForm(event)" class="space-y-3">
+                    <input type="hidden" id="tx-kind">
+                    <input type="hidden" id="tx-pid">
+                    <input type="hidden" id="tx-type">
+                    <input type="hidden" id="tx-eid">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[11px] font-bold t-muted">টাকা (₹) *</label>
+                            <input type="number" id="tx-amt" required min="1" step="any" placeholder="0" class="w-full px-3 py-2.5 t-input rounded-xl text-lg font-extrabold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-bold t-muted">তারিখ</label>
+                            <input type="date" id="tx-date" required class="w-full px-3 py-2.5 t-input rounded-xl text-xs font-bold">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="addChip('tx-amt', 50)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹50</button>
+                        <button type="button" onclick="addChip('tx-amt', 100)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹100</button>
+                        <button type="button" onclick="addChip('tx-amt', 200)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹200</button>
+                        <button type="button" onclick="addChip('tx-amt', 500)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹500</button>
+                    </div>
+                    <input type="text" id="tx-note" placeholder="নোট (যেমন: চাল, তেল, চিনি)" class="w-full px-3.5 py-2.5 t-input rounded-xl text-sm">
+                    <button type="submit" id="tx-submit" class="w-full py-3 rounded-xl text-white font-bold text-sm shadow-md">সেভ করুন</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cash / Expense Entry Modal -->
+        <div id="modal-cash" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="t-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 id="mc-title" class="text-base font-bold t-text">নগদ এন্ট্রি</h3>
+                    <button onclick="closeModal('modal-cash')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <form onsubmit="saveCashForm(event)" class="space-y-3">
+                    <input type="hidden" id="mc-type">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[11px] font-bold t-muted">টাকা (₹) *</label>
+                            <input type="number" id="mc-amt" required min="1" step="any" class="w-full px-3 py-2.5 t-input rounded-xl text-lg font-extrabold">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-bold t-muted">তারিখ</label>
+                            <input type="date" id="mc-date" required class="w-full px-3 py-2.5 t-input rounded-xl text-xs font-bold">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="addChip('mc-amt', 50)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹50</button>
+                        <button type="button" onclick="addChip('mc-amt', 100)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹100</button>
+                        <button type="button" onclick="addChip('mc-amt', 200)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹200</button>
+                        <button type="button" onclick="addChip('mc-amt', 500)" class="px-2.5 py-1 rounded-lg t-chip text-xs font-bold">+₹500</button>
+                    </div>
+                    <input type="text" id="mc-note" placeholder="বিবরণ (যেমন: সকালের বিক্রি / বিদ্যুৎ বিল)" class="w-full px-3.5 py-2.5 t-input rounded-xl text-sm">
+                    <button type="submit" id="mc-submit" class="w-full py-3 rounded-xl text-white font-bold text-sm">সেভ করুন</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Paka Bill / Voucher PNG Preview Modal -->
+        <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-sm rounded-3xl p-4 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-text">🧾 পাকা বিল / ডিজিটাল ভাউচার</h3>
+                    <button onclick="closeModal('modal-receipt')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <canvas id="receipt-canvas" class="w-full rounded-xl border border-slate-200 bg-white"></canvas>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="downloadReceiptPNG()" class="py-2.5 rounded-xl t-accent-bg text-xs font-bold">📥 PNG ডাউনলোড</button>
+                    <button onclick="sendWhatsAppPerson(receiptKind, receiptPid)" class="py-2.5 rounded-xl bg-green-600 text-white text-xs font-bold">💬 WhatsApp মেসেজ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen UPI QR Modal -->
+        <div id="modal-fullqr" class="hidden fixed inset-0 z-50 bg-slate-950/95 text-white flex flex-col items-center justify-center p-6 text-center space-y-4">
+            <button onclick="closeModal('modal-fullqr')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 font-bold">✕</button>
+            <div class="text-xl font-extrabold text-amber-300" id="fqr-shop">স্বপন মুদিখানা</div>
+            <div class="text-xs text-slate-300">যে কোনো UPI অ্যাপ দিয়ে স্ক্যান করে পেমেন্ট করুন</div>
+            <div id="fqr-box" class="bg-white p-5 rounded-3xl shadow-2xl"></div>
+            <div id="fqr-upi" class="text-sm font-bold text-emerald-300"></div>
+        </div>
+
+        <!-- Smart Shop Calculator Modal -->
+        <div id="modal-calc" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-xs rounded-3xl p-4 space-y-3 shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-text">🧮 স্মার্ট ক্যালকুলেটর</h3>
+                    <button onclick="closeModal('modal-calc')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <div class="bg-slate-950 text-white rounded-2xl p-3 text-right border border-slate-700">
+                    <div id="calc-expr" class="text-xs text-slate-400 min-h-[16px] truncate"></div>
+                    <div id="calc-disp" class="text-2xl font-extrabold truncate">0</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-sm font-bold">
+                    <button onclick="calcTap('C')" class="py-2.5 rounded-xl bg-red-500/20 text-red-500">C</button>
+                    <button onclick="calcTap('B')" class="py-2.5 rounded-xl t-chip">⌫</button>
+                    <button onclick="calcTap('/')" class="py-2.5 rounded-xl bg-amber-500/20 text-amber-600">÷</button>
+                    <button onclick="calcTap('*')" class="py-2.5 rounded-xl bg-amber-500/20 text-amber-600">×</button>
+                    <button onclick="calcTap('7')" class="py-2.5 rounded-xl t-subtle t-text">7</button>
+                    <button onclick="calcTap('8')" class="py-2.5 rounded-xl t-subtle t-text">8</button>
+                    <button onclick="calcTap('9')" class="py-2.5 rounded-xl t-subtle t-text">9</button>
+                    <button onclick="calcTap('-')" class="py-2.5 rounded-xl bg-amber-500/20 text-amber-600">−</button>
+                    <button onclick="calcTap('4')" class="py-2.5 rounded-xl t-subtle t-text">4</button>
+                    <button onclick="calcTap('5')" class="py-2.5 rounded-xl t-subtle t-text">5</button>
+                    <button onclick="calcTap('6')" class="py-2.5 rounded-xl t-subtle t-text">6</button>
+                    <button onclick="calcTap('+')" class="py-2.5 rounded-xl bg-amber-500/20 text-amber-600">+</button>
+                    <button onclick="calcTap('1')" class="py-2.5 rounded-xl t-subtle t-text">1</button>
+                    <button onclick="calcTap('2')" class="py-2.5 rounded-xl t-subtle t-text">2</button>
+                    <button onclick="calcTap('3')" class="py-2.5 rounded-xl t-subtle t-text">3</button>
+                    <button onclick="calcTap('=')" class="py-2.5 rounded-xl t-accent-bg row-span-2 flex items-center justify-center">=</button>
+                    <button onclick="calcTap('0')" class="py-2.5 rounded-xl t-subtle t-text col-span-2">0</button>
+                    <button onclick="calcTap('.')" class="py-2.5 rounded-xl t-subtle t-text">.</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button onclick="applyCalcTo('due')" class="py-2 rounded-xl bg-red-600 text-white text-[10px] font-bold">বাকিতে বসান</button>
+                    <button onclick="applyCalcTo('paid')" class="py-2 rounded-xl bg-emerald-600 text-white text-[10px] font-bold">জমায় বসান</button>
+                    <button onclick="applyCalcTo('cash')" class="py-2 rounded-xl bg-indigo-700 text-white text-[10px] font-bold">নগদে বসান</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Report Modal -->
+        <div id="modal-voice-rep" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-sm rounded-3xl p-5 space-y-3 shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-accent-text">🔊 আজকের ভয়েস রিপোর্ট</h3>
+                    <button onclick="stopVoiceReport()" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <p id="vr-text" class="text-xs leading-relaxed t-text t-subtle p-3 rounded-2xl max-h-56 overflow-y-auto"></p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="speakReport()" class="py-2.5 rounded-xl t-accent-bg text-xs font-bold">▶️ আবার শুনুন</button>
+                    <button onclick="stopVoiceReport()" class="py-2.5 rounded-xl t-chip text-xs font-bold">বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Agent Entry Modal (with Text Fallback) -->
+        <div id="modal-voice-entry" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-sm rounded-3xl p-5 space-y-3.5 text-center shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-text">🎙️ মুখে বলে হিসাব লিখুন</h3>
+                    <button onclick="closeModal('modal-voice-entry')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <button onclick="startVoiceEntry()" class="w-16 h-16 mx-auto rounded-full t-accent-bg shadow-lg flex items-center justify-center text-2xl active:scale-95 transition">🎙️</button>
+                <p id="ve-msg" class="text-xs t-muted font-semibold">উদাহরণ: "রহিম ৫০০ টাকা বাকি চাল" বা "করিম ২০০ টাকা জমা"</p>
+                <div class="pt-2 border-t t-border flex gap-2">
+                    <input type="text" id="ve-text-in" placeholder="অথবা লিখে টেস্ট করুন: রহিম 500 বাকি" class="flex-1 px-3 py-2 t-input rounded-xl text-xs">
+                    <button onclick="parseVoiceCommand(document.getElementById('ve-text-in').value)" class="px-3 py-2 rounded-xl t-accent-bg text-xs font-bold">এন্ট্রি</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Install App Bottom-Sheet / Modal -->
+        <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="t-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div id="inst-main-view" class="space-y-4 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl hdr-theme border-2 border-amber-400 flex items-center justify-center shadow-lg">
+                        <svg class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold t-text" data-i18n="instModalTitle">স্বপন মুদিখানা অ্যাপ ইনস্টল করুন</h3>
+                        <p class="text-xs t-muted mt-1" data-i18n="instModalDesc">ফোনের হোম স্ক্রিনে সেভ করে আসল অ্যাপের মতো ফুল-স্ক্রিন ব্যবহার করুন</p>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-full t-subtle t-accent-text text-[11px] font-bold">✓ অফলাইনে চলবে</span>
+                        <span class="px-2.5 py-1 rounded-full t-subtle text-amber-600 text-[11px] font-bold">✓ ফুল-স্ক্রিন অ্যাপ</span>
+                        <span class="px-2.5 py-1 rounded-full t-subtle t-text text-[11px] font-bold">✓ ফ্রি ও দ্রুত</span>
+                    </div>
+                    <div class="space-y-2 pt-1">
+                        <button onclick="triggerAppInstall()" class="w-full py-3.5 rounded-2xl t-accent-bg text-sm font-extrabold shadow-lg active:scale-95 transition">
+                            📲 এখনই ইনস্টল করুন (Install App)
+                        </button>
+                        <button onclick="dismissInstallModal()" class="w-full py-2.5 rounded-xl t-muted text-xs font-bold">
+                            পরে করব (Later)
+                        </button>
+                    </div>
+                </div>
+                <div id="inst-guide-view" class="hidden space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold t-accent-text">📲 ২ ধাপে অ্যাপ ইনস্টল করুন</h3>
+                        <button onclick="closeModal('modal-install')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                    </div>
+                    <div class="p-3.5 rounded-2xl t-subtle space-y-1.5">
+                        <div class="text-xs font-extrabold t-accent-text">🤖 Android (Chrome ব্রাউজার):</div>
+                        <p class="text-xs t-text leading-relaxed">১. উপরে ডানদিকের <b>⋮ (তিন ডট)</b> মেনুতে ট্যাপ করুন।<br>২. <b>"Install app"</b> বা <b>"Add to Home screen"</b> চাপুন।</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl t-subtle space-y-1.5">
+                        <div class="text-xs font-extrabold t-text">🍎 iPhone (Safari ব্রাউজার):</div>
+                        <p class="text-xs t-text leading-relaxed">১. নিচের <b>Share (↑)</b> বাটনে ট্যাপ করুন।<br>২. একটু নিচে গিয়ে <b>"Add to Home Screen"</b> চাপুন।</p>
+                    </div>
+                    <button onclick="closeModal('modal-install')" class="w-full py-3 rounded-xl t-accent-bg text-xs font-extrabold">বুঝেছি (ঠিক আছে)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Developer Branding Edit Modal -->
+        <div id="modal-dev" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-xs rounded-3xl p-5 space-y-3 shadow-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold t-text">Developer Branding</h3>
+                    <button onclick="closeModal('modal-dev')" class="w-8 h-8 rounded-full t-chip font-bold">✕</button>
+                </div>
+                <input type="text" id="dev-in-name" placeholder="Developer Name" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                <input type="tel" id="dev-in-wa" placeholder="WhatsApp Number (e.g. 9198...)" class="w-full px-3 py-2 t-input rounded-xl text-xs font-bold">
+                <button onclick="saveDevBranding()" class="w-full py-2.5 rounded-xl t-accent-bg text-xs font-bold">সেভ করুন</button>
+            </div>
+        </div>
+
+        <!-- 4-Digit PIN Overlay -->
+        <div id="pin-overlay" class="hidden fixed inset-0 z-50 hdr-theme text-white flex flex-col items-center justify-center p-6">
+            <div class="text-xl font-extrabold mb-1">🔒 স্বপন মুদিখানা</div>
+            <div id="pin-sub" class="text-xs text-white/80 mb-5">৪ সংখ্যার PIN দিন</div>
+            <div id="pin-dots" class="flex gap-3 mb-6">
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white"></span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white"></span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white"></span>
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white"></span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 w-60 text-lg font-extrabold">
+                <button onclick="pinKey('1')" class="h-14 rounded-2xl bg-white/15 active:scale-95">1</button>
+                <button onclick="pinKey('2')" class="h-14 rounded-2xl bg-white/15 active:scale-95">2</button>
+                <button onclick="pinKey('3')" class="h-14 rounded-2xl bg-white/15 active:scale-95">3</button>
+                <button onclick="pinKey('4')" class="h-14 rounded-2xl bg-white/15 active:scale-95">4</button>
+                <button onclick="pinKey('5')" class="h-14 rounded-2xl bg-white/15 active:scale-95">5</button>
+                <button onclick="pinKey('6')" class="h-14 rounded-2xl bg-white/15 active:scale-95">6</button>
+                <button onclick="pinKey('7')" class="h-14 rounded-2xl bg-white/15 active:scale-95">7</button>
+                <button onclick="pinKey('8')" class="h-14 rounded-2xl bg-white/15 active:scale-95">8</button>
+                <button onclick="pinKey('9')" class="h-14 rounded-2xl bg-white/15 active:scale-95">9</button>
+                <button onclick="pinKey('C')" class="h-14 rounded-2xl bg-red-500/30 text-sm">C</button>
+                <button onclick="pinKey('0')" class="h-14 rounded-2xl bg-white/15 active:scale-95">0</button>
+                <button onclick="pinKey('B')" class="h-14 rounded-2xl bg-white/15 text-sm">⌫</button>
+            </div>
+        </div>
+
+        <!-- Custom Confirm Modal (No browser confirm()) -->
+        <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+            <div class="t-card w-full max-w-xs rounded-3xl p-5 space-y-3 text-center shadow-2xl">
+                <h3 id="cfm-title" class="text-base font-bold t-text">নিশ্চিত করুন</h3>
+                <p id="cfm-msg" class="text-xs t-muted"></p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="closeModal('modal-confirm')" class="py-2.5 rounded-xl t-chip text-xs font-bold">না</button>
+                    <button id="cfm-yes" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold">হ্যাঁ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"></div>
+    </div>
+
+    <!-- Lightweight QRCodeJS CDN (deferred so UI never blocks) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+    <!-- ==================== CORE APP LOGIC (OFFLINE-FIRST) ==================== -->
+    <script>
+        // Dynamic PWA Manifest & Safe Service Worker
+        (function initPWA() {
+            try {
+                const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#047857'; ctx.fillRect(0, 0, 512, 512);
+                ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 22; ctx.strokeRect(36, 36, 440, 440);
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 230px sans-serif';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('স্ব', 256, 276);
+                const manifest = {
+                    name: "স্বপন মুদিখানা - Sopon Modikhana",
+                    short_name: "Sopon Khata",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#f0fdf4",
+                    theme_color: "#047857",
+                    icons: [{ src: c.toDataURL('image/png'), sizes: "512x512", type: "image/png", purpose: "any maskable" }]
+                };
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+                document.head.appendChild(link);
+            } catch (e) {}
+        })();
+
+        // PWA Install Prompt
+        let deferredInstallPrompt = null;
+        function isRunningStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+        function updateInstallButtonsVisibility() {
+            const hide = isRunningStandalone();
+            const hdrBtn = document.getElementById('hdr-install-btn');
+            const setCard = document.getElementById('set-install-card');
+            if (hdrBtn) hdrBtn.classList.toggle('hidden', hide);
+            if (setCard) setCard.classList.toggle('hidden', hide);
+        }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); deferredInstallPrompt = e; updateInstallButtonsVisibility();
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null; closeModal('modal-install'); updateInstallButtonsVisibility();
+            toast('অ্যাপ সফলভাবে ইনস্টল হয়েছে!');
+        });
+        function openInstallModal() {
+            document.getElementById('inst-main-view').classList.remove('hidden');
+            document.getElementById('inst-guide-view').classList.add('hidden');
+            openModal('modal-install');
+        }
+        function dismissInstallModal() {
+            state.settings.installDismissed = true; saveState(); closeModal('modal-install');
+        }
+        async function triggerAppInstall() {
+            if (deferredInstallPrompt) {
+                try {
+                    deferredInstallPrompt.prompt();
+                    const res = await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    if (res && res.outcome === 'accepted') { closeModal('modal-install'); toast('অ্যাপ ইনস্টল হচ্ছে...'); return; }
+                } catch (e) {}
+            }
+            document.getElementById('inst-main-view').classList.add('hidden');
+            document.getElementById('inst-guide-view').classList.remove('hidden');
+        }
+
+        // ==================== STATE MANAGEMENT ====================
+        const STORE_KEY = 'sopon_modikhana_pro_v2';
+        let activeTab = 'khata', khataMode = 'customer', custFilter = 'all', mahFilter = 'all', cashTypeFilter = 'all';
+        let activeDetailKind = 'customer', activeDetailId = null, receiptKind = 'customer', receiptPid = null;
+        let tempPhoto = '', calcExpr = '', pinBuf = '', pinMode = 'unlock', currentVoiceText = '';
+
+        function todayStr() { return new Date().toISOString().slice(0, 10); }
+        function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+        function uid() { return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+        function fmt(n) { return '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN'); }
+
+        const DAY_NAMES_BN = ['প্রতি রবিবার', 'প্রতি সোমবার', 'প্রতি মঙ্গলবার', 'প্রতি বুধবার', 'প্রতি বৃহস্পতিবার', 'প্রতি শুক্রবার', 'প্রতি শনিবার'];
+        const DAY_NAMES_EN = ['Every Sunday', 'Every Monday', 'Every Tuesday', 'Every Wednesday', 'Every Thursday', 'Every Friday', 'Every Saturday'];
+
+        function getInitialState() {
+            return {
+                lang: 'bn',
+                theme: 'emerald',
+                shop: {
+                    nameBn: 'স্বপন মুদিখানা',
+                    nameEn: 'Sopon Modikhana',
+                    owner: 'Bahauddin Sekh',
+                    phone: '91723 80652',
+                    address: 'Mukhlishpur, Kathia Road, Murarai, Birbhum',
+                    upi: '9172380652@upi'
+                },
+                dev: { name: 'NUR SSK • Noori Bazaar Online', whatsapp: '' },
+                settings: {
+                    autoVoice8pm: true,
+                    lastAutoVoiceDate: '',
+                    reminderDay: 0,
+                    remSentIds: [],
+                    pinEnabled: false,
+                    pinCode: '',
+                    installDismissed: false,
+                    syncCode: 'SOPON-MODIKHANA-91723'
+                },
+                customers: [
+                    {
+                        id: 'c1', name: 'রহিম উদ্দিন', para: 'পূর্ব পাড়া', phone: '9832110022', photo: '',
+                        tx: [
+                            { id: 't1', type: 'due', amount: 850, note: 'চাল ১০ কেজি, সরষের তেল', date: daysAgo(18) },
+                            { id: 't2', type: 'paid', amount: 200, note: 'আংশিক জমা', date: daysAgo(18) }
+                        ]
+                    },
+                    {
+                        id: 'c2', name: 'করিম শেখ', para: 'বাজার রোড', phone: '9832113344', photo: '',
+                        tx: [
+                            { id: 't3', type: 'due', amount: 420, note: 'চিনি, চা পাতা, বিস্কুট', date: daysAgo(3) }
+                        ]
+                    }
+                ],
+                mahajans: [
+                    {
+                        id: 'm1', name: 'মা তারা পাইকারি ভান্ডার', para: 'মুরারই বাজার', phone: '9830112233', photo: '',
+                        tx: [
+                            { id: 'mt1', type: 'due', amount: 12000, note: 'চাল ২০ বস্তা, ডাল ৪ বস্তা', date: daysAgo(5) },
+                            { id: 'mt2', type: 'paid', amount: 7500, note: 'নগদ পেমেন্ট', date: daysAgo(2) }
+                        ]
+                    }
+                ],
+                cash: [
+                    { id: 'k1', type: 'sale', amount: 2450, note: 'আজকের সকালের নগদ বিক্রি', date: todayStr() }
+                ]
+            };
+        }
+
+        let state = getInitialState();
+        window.soponState = state;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    state = Object.assign(getInitialState(), p);
+                    state.shop = Object.assign(getInitialState().shop, p.shop || {});
+                    state.dev = Object.assign(getInitialState().dev, p.dev || {});
+                    state.settings = Object.assign(getInitialState().settings, p.settings || {});
+                } else {
+                    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+                }
+            } catch (e) { state = getInitialState(); }
+            window.soponState = state;
+        }
+
+        function saveState() {
+            window.soponState = state;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+            if (typeof window.pushToCloud === 'function') window.pushToCloud();
+        }
+
+        window.applyCloudData = function (remote) {
+            try {
+                state = Object.assign(getInitialState(), remote);
+                state.shop = Object.assign(getInitialState().shop, remote.shop || {});
+                state.dev = Object.assign(getInitialState().dev, remote.dev || {});
+                state.settings = Object.assign(getInitialState().settings, remote.settings || {});
+                window.soponState = state;
+                localStorage.setItem(STORE_KEY, JSON.stringify(state));
+                applyTheme(state.theme || 'emerald', false);
+                renderAll();
+            } catch (e) {}
+        };
+
+        // ==================== THEME SYSTEM (EMERALD / ROYAL / DARK) ====================
+        const THEME_META = {
+            emerald: { color: '#047857', labelBn: 'এমেরাল্ড', labelEn: 'Emerald' },
+            royal:   { color: '#7f1d1d', labelBn: 'রয়্যাল সোনালি', labelEn: 'Royal Gold' },
+            dark:    { color: '#0b1120', labelBn: 'মিডনাইট ডার্ক', labelEn: 'Dark Pro' }
+        };
+
+        function applyTheme(themeKey, notify = false) {
+            const t = THEME_META[themeKey] ? themeKey : 'emerald';
+            state.theme = t;
+            document.documentElement.setAttribute('data-theme', t);
+            const meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', THEME_META[t].color);
+
+            ['emerald', 'royal', 'dark'].forEach(k => {
+                const tile = document.getElementById('theme-tile-' + k);
+                if (!tile) return;
+                const chk = tile.querySelector('.theme-check');
+                if (k === t) {
+                    tile.classList.add('border-amber-500', 'ring-2', 'ring-amber-400/50', 'scale-[1.02]');
+                    tile.classList.remove('border-transparent', 'opacity-80');
+                    if (chk) chk.classList.remove('hidden');
+                } else {
+                    tile.classList.remove('border-amber-500', 'ring-2', 'ring-amber-400/50', 'scale-[1.02]');
+                    tile.classList.add('border-transparent', 'opacity-80');
+                    if (chk) chk.classList.add('hidden');
+                }
+            });
+
+            const badge = document.getElementById('active-theme-badge');
+            if (badge) badge.textContent = state.lang === 'bn' ? THEME_META[t].labelBn : THEME_META[t].labelEn;
+            if (notify) toast(`থিম পরিবর্তন হয়েছে: ${THEME_META[t].labelBn}`);
+        }
+
+        function setTheme(themeKey) {
+            applyTheme(themeKey, true);
+            saveState();
+        }
+
+        // ==================== BILINGUAL DICTIONARY ====================
+        const I18N = {
+            bn: {
+                segCust: 'কাস্টমার (খদ্দের)', segMah: 'মহাজন (পাইকারি)',
+                totDue: 'মোট বাকি (পাবো)', totPaid: 'মোট জমা (আদায়)',
+                fAll: 'সব', fDue: 'বাকি আছে', fRed: 'লাল তালিকা (>১৫ দিন)', fSettled: 'পরিশোধ', fPayable: 'দিতে হবে',
+                fSale: 'বিক্রি', fExp: 'খরচ',
+                addCustBtn: 'নতুন খদ্দের', addMahBtn: 'নতুন মহাজন',
+                mahBadge: 'পাইকারি মহাজনের খাতা', mahPayable: 'মহাজনকে দিতে হবে', mahPaid: 'মহাজনকে দিয়েছি',
+                todaySale: 'আজকের নগদ বিক্রি', todayExp: 'আজকের খরচ', netCash: 'হাতে নগদ',
+                btnCashSale: '+ নগদ বিক্রি', btnCashExp: '- দোকান খরচ',
+                repOverview: 'মাসিক হিসাব ও রিপোর্ট', repUdhaar: 'খদ্দেরের বাকি', repCollect: 'মোট আদায়',
+                repCash: 'নগদ (হাতে)', repMah: 'মহাজনকে দিতে হবে', repChartTitle: 'বাকি বনাম আদায় (Due vs Collection)',
+                repTop5: 'শীর্ষ ৫ বাকি খদ্দের (Top 5 Due)', weeklyTitle: '💬 সাপ্তাহিক WhatsApp রিমাইন্ডার',
+                dlCard: '📥 কার্ড ডাউনলোড (PNG)', shareCard: '💬 WhatsApp-এ শেয়ার', upiTitle: 'UPI পেমেন্ট QR কোড',
+                saveBtn: 'সেভ', fullQrBtn: '🔍 বড় করে QR দেখুন', copyUpiBtn: '📋 UPI ID কপি',
+                themeTitle: '🎨 থিম সেটিং (Theme)', themeSub: 'আপনার পছন্দের রঙ বেছে নিন',
+                setShop: 'দোকানের তথ্য ও UPI', saveProfile: 'তথ্য সেভ করুন', setVoice: '🔊 রাত ৮টার অটো ভয়েস রিপোর্ট',
+                setPin: '🔒 নিরাপত্তা (4-Digit PIN লক)', setBackup: '💾 ডাটা ব্যাকআপ ও রিস্টোর',
+                installShort: 'ইনস্টল', installTitle: '📲 অ্যাপ ইনস্টল করুন', installSub: 'হোম স্ক্রিনে ফুল-স্ক্রিন অ্যাপ হিসেবে চালান',
+                instModalTitle: 'স্বপন মুদিখানা অ্যাপ ইনস্টল করুন', instModalDesc: 'ফোনের হোম স্ক্রিনে সেভ করে আসল অ্যাপের মতো ফুল-স্ক্রিন ব্যবহার করুন',
+                navKhata: 'খাতা', navCash: 'নগদ', navReport: 'রিপোর্ট', navCard: 'কার্ড', navSettings: 'সেটিং'
+            },
+            en: {
+                segCust: 'Customers', segMah: 'Suppliers (Mahajan)',
+                totDue: 'Total Due', totPaid: 'Total Paid',
+                fAll: 'All', fDue: 'Due', fRed: 'Red List (>15d)', fSettled: 'Settled', fPayable: 'Payable',
+                fSale: 'Sales', fExp: 'Expense',
+                addCustBtn: 'Add Customer', addMahBtn: 'Add Mahajan',
+                mahBadge: 'Wholesale Supplier Khata', mahPayable: 'Mahajan Payable', mahPaid: 'Paid to Mahajan',
+                todaySale: 'Today Cash Sale', todayExp: 'Today Expense', netCash: 'Cash in Hand',
+                btnCashSale: '+ Cash Sale', btnCashExp: '- Shop Expense',
+                repOverview: 'Monthly Overview & Reports', repUdhaar: 'Customer Due', repCollect: 'Collected',
+                repCash: 'Net Cash', repMah: 'Supplier Payable', repChartTitle: 'Due vs Collection',
+                repTop5: 'Top 5 Due Customers', weeklyTitle: '💬 Weekly WhatsApp Reminder',
+                dlCard: '📥 Download Card (PNG)', shareCard: '💬 Share on WhatsApp', upiTitle: 'UPI Payment QR Code',
+                saveBtn: 'Save', fullQrBtn: '🔍 Fullscreen QR', copyUpiBtn: '📋 Copy UPI ID',
+                themeTitle: '🎨 Theme Settings', themeSub: 'Choose your favorite look',
+                setShop: 'Shop Profile & UPI', saveProfile: 'Save Profile', setVoice: '🔊 8 PM Auto Voice Report',
+                setPin: '🔒 Security (4-Digit PIN Lock)', setBackup: '💾 Data Backup & Restore',
+                installShort: 'Install', installTitle: '📲 Install App', installSub: 'Run full-screen from your Home Screen',
+                instModalTitle: 'Install Sopon Modikhana App', instModalDesc: 'Save to your home screen for fast, offline full-screen use',
+                navKhata: 'Khata', navCash: 'Cash', navReport: 'Report', navCard: 'Card', navSettings: 'Settings'
+            }
+        };
+
+        function toggleLanguage() { state.lang = state.lang === 'bn' ? 'en' : 'bn'; saveState(); renderAll(); }
+        function applyLanguage() {
+            const t = I18N[state.lang] || I18N.bn;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (t[k]) el.textContent = t[k];
+            });
+            document.getElementById('lang-btn').textContent = state.lang === 'bn' ? 'EN' : 'বাংলা';
+            document.getElementById('hdr-title').textContent = state.lang === 'bn' ? state.shop.nameBn : state.shop.nameEn;
+            document.getElementById('hdr-sub').textContent = `${state.shop.owner} • ${state.shop.phone}`;
+            document.getElementById('khata-fab-lbl').textContent = khataMode === 'customer' ? t.addCustBtn : t.addMahBtn;
+            applyTheme(state.theme || 'emerald', false);
+        }
+
+        // ==================== UI HELPERS ====================
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg; el.classList.remove('hidden');
+            clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function addChip(id, amt) { const el = document.getElementById(id); el.value = Number(el.value || 0) + amt; }
+        function askConfirm(title, msg, onYes) {
+            document.getElementById('cfm-title').textContent = title;
+            document.getElementById('cfm-msg').textContent = msg;
+            document.getElementById('cfm-yes').onclick = () => { closeModal('modal-confirm'); onYes(); };
+            openModal('modal-confirm');
+        }
+        function avatarMarkup(p, size = 'w-11 h-11 text-sm', bg = 'bg-emerald-500/20 t-accent-text') {
+            if (p.photo) return `<img src="${p.photo}" class="${size} rounded-full object-cover shrink-0 border t-border">`;
+            const ch = (p.name || '?').trim().charAt(0).toUpperCase();
+            return `<div class="${size} rounded-full ${bg} font-extrabold flex items-center justify-center shrink-0">${ch}</div>`;
+        }
+        function handlePhotoCompress(ev) {
+            const file = ev.target.files[0]; if (!file) return;
+            const r = new FileReader();
+            r.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas'); c.width = 120; c.height = 120;
+                    const ctx = c.getContext('2d'); const m = Math.min(img.width, img.height);
+                    ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 120, 120);
+                    tempPhoto = c.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('mp-photo-prev').innerHTML = `<img src="${tempPhoto}" class="w-full h-full object-cover">`;
+                };
+                img.src = e.target.result;
+            };
+            r.readAsDataURL(file);
+        }
+        function clearTempPhoto() {
+            tempPhoto = '';
+            document.getElementById('mp-photo-prev').innerHTML = document.getElementById('mp-kind').value === 'mahajan' ? '🚚' : '👤';
+        }
+
+        // ==================== TAB & MODE SWITCHING ====================
+        function switchTab(tab) {
+            activeTab = tab;
+            ['khata', 'cash', 'report', 'card', 'settings'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+                const nav = document.getElementById('nav-' + t);
+                nav.className = t === tab
+                    ? 'flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-accent-text font-bold'
+                    : 'flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl t-muted font-semibold';
+            });
+            if (tab === 'cash') renderCash();
+            if (tab === 'report') renderReports();
+            if (tab === 'card') renderCardTab();
+            if (tab === 'settings') renderSettings();
+        }
+
+        function setKhataMode(mode) {
+            khataMode = mode;
+            const hdr = document.getElementById('app-header');
+            const segC = document.getElementById('seg-cust');
+            const segM = document.getElementById('seg-mah');
+            const fab = document.getElementById('khata-fab');
+            const t = I18N[state.lang] || I18N.bn;
+
+            if (mode === 'customer') {
+                hdr.classList.remove('hdr-mahajan'); hdr.classList.add('hdr-theme');
+                segC.className = 'py-2.5 rounded-xl text-xs font-extrabold t-accent-bg shadow-sm transition flex items-center justify-center gap-1.5';
+                segM.className = 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition flex items-center justify-center gap-1.5';
+                document.getElementById('view-customer').classList.remove('hidden');
+                document.getElementById('view-mahajan').classList.add('hidden');
+                fab.className = 'fixed bottom-20 right-4 md:right-[calc(50%-210px)] z-20 px-4 py-3 rounded-2xl t-accent-bg shadow-xl flex items-center gap-1.5 text-xs font-extrabold active:scale-95 transition';
+                document.getElementById('khata-fab-lbl').textContent = t.addCustBtn;
+            } else {
+                hdr.classList.remove('hdr-theme'); hdr.classList.add('hdr-mahajan');
+                segM.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-[#1e3a8a] text-white shadow-sm transition flex items-center justify-center gap-1.5';
+                segC.className = 'py-2.5 rounded-xl text-xs font-extrabold t-muted transition flex items-center justify-center gap-1.5';
+                document.getElementById('view-mahajan').classList.remove('hidden');
+                document.getElementById('view-customer').classList.add('hidden');
+                fab.className = 'fixed bottom-20 right-4 md:right-[calc(50%-210px)] z-20 px-4 py-3 rounded-2xl bg-[#1e3a8a] text-white shadow-xl flex items-center gap-1.5 text-xs font-extrabold active:scale-95 transition';
+                document.getElementById('khata-fab-lbl').textContent = t.addMahBtn;
+            }
+        }
+        function handleKhataFab() { openPersonModal(khataMode); }
+
+        // ==================== STATS & RENDERING ====================
+        function calcStats(person) {
+            let due = 0, paid = 0, lastDate = '';
+            (person.tx || []).forEach(t => {
+                if (t.type === 'due') due += Number(t.amount || 0);
+                else paid += Number(t.amount || 0);
+                if (!lastDate || t.date > lastDate) lastDate = t.date;
+            });
+            const bal = due - paid;
+            let daysOld = 0;
+            if (bal > 0 && lastDate) daysOld = Math.floor((new Date(todayStr()) - new Date(lastDate)) / 86400000);
+            return { due, paid, bal, lastDate, daysOld, isRed: bal > 0 && daysOld > 15 };
+        }
+
+        function setCustFilter(f) {
+            custFilter = f;
+            ['all', 'due', 'overdue', 'settled'].forEach(k => {
+                const el = document.getElementById('cf-' + k);
+                el.className = k === f
+                    ? 'px-3 py-1.5 rounded-full text-[11px] font-bold t-accent-bg whitespace-nowrap'
+                    : `px-3 py-1.5 rounded-full text-[11px] font-bold t-card ${k === 'overdue' ? 'text-red-500' : 't-muted'} whitespace-nowrap`;
+            });
+            renderCustomers();
+        }
+
+        function renderCustomers() {
+            let totDue = 0, totPaid = 0, redCnt = 0;
+            state.customers.forEach(c => {
+                const s = calcStats(c);
+                if (s.bal > 0) totDue += s.bal;
+                totPaid += s.paid;
+                if (s.isRed) redCnt++;
+            });
+            document.getElementById('cust-sum-due').textContent = fmt(totDue);
+            document.getElementById('cust-sum-paid').textContent = fmt(totPaid);
+            document.getElementById('cust-count-txt').textContent = `${state.customers.length} ${state.lang === 'bn' ? 'জন খদ্দের' : 'Customers'}`;
+            const rb = document.getElementById('cust-red-badge');
+            if (redCnt > 0) { rb.textContent = `⚠️ ${redCnt} ${state.lang === 'bn' ? 'জন লাল তালিকায়' : 'Overdue'}`; rb.classList.remove('hidden'); }
+            else rb.classList.add('hidden');
+
+            const q = (document.getElementById('cust-search').value || '').toLowerCase().trim();
+            let list = state.customers.map(c => ({ c, s: calcStats(c) }));
+            if (q) list = list.filter(({ c }) => (c.name + ' ' + (c.para || '') + ' ' + (c.phone || '')).toLowerCase().includes(q));
+            if (custFilter === 'due') list = list.filter(x => x.s.bal > 0);
+            if (custFilter === 'overdue') list = list.filter(x => x.s.isRed);
+            if (custFilter === 'settled') list = list.filter(x => x.s.bal <= 0);
+            list.sort((a, b) => (b.s.isRed - a.s.isRed) || (b.s.bal - a.s.bal));
+
+            const box = document.getElementById('cust-list');
+            if (!list.length) {
+                box.innerHTML = `<div class="t-card rounded-2xl p-8 text-center text-xs t-muted font-bold border-dashed">কোনো খদ্দের পাওয়া যায়নি</div>`;
+                return;
+            }
+            box.innerHTML = list.map(({ c, s }) => `
+                <div class="t-card rounded-2xl p-3.5 ${s.isRed ? 'border-l-4 border-l-red-600' : ''} space-y-2.5">
+                    <div onclick="openDetailModal('customer','${c.id}')" class="flex items-center justify-between gap-2.5 cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${avatarMarkup(c)}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h4 class="text-sm font-bold t-text truncate">${c.name}</h4>
+                                    ${s.isRed ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-bold shrink-0">${s.daysOld}d</span>` : ''}
+                                </div>
+                                <p class="text-[11px] t-muted truncate">${c.para || c.phone || '—'}</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-base font-extrabold ${s.bal > 0 ? 'text-red-500' : 'text-emerald-500'}">${fmt(Math.abs(s.bal))}</div>
+                            <div class="text-[10px] font-bold ${s.bal > 0 ? 'text-red-500' : 'text-emerald-500'}">${s.bal > 0 ? (state.lang === 'bn' ? 'বাকি' : 'Due') : (state.lang === 'bn' ? 'পরিশোধ' : 'Settled')}</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 pt-2 border-t t-border">
+                        <button onclick="openTxModal('customer','${c.id}','due')" class="py-1.5 rounded-xl bg-red-500/15 text-red-500 text-[11px] font-bold">+ বাকি</button>
+                        <button onclick="openTxModal('customer','${c.id}','paid')" class="py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-[11px] font-bold">+ জমা</button>
+                        <button onclick="sendWhatsAppPerson('customer','${c.id}')" class="py-1.5 rounded-xl bg-green-500/15 text-green-600 text-[11px] font-bold">💬 WA</button>
+                        <button onclick="openReceiptPNG('customer','${c.id}')" class="py-1.5 rounded-xl bg-amber-500/15 text-amber-600 text-[11px] font-bold">🧾 বিল</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setMahFilter(f) {
+            mahFilter = f;
+            ['all', 'payable', 'settled'].forEach(k => {
+                const el = document.getElementById('mf-' + k);
+                el.className = k === f
+                    ? 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1e3a8a] text-white'
+                    : 'px-3 py-1.5 rounded-full text-[11px] font-bold t-card t-muted';
+            });
+            renderMahajans();
+        }
+
+        function renderMahajans() {
+            let totPay = 0, totPaid = 0;
+            state.mahajans.forEach(m => {
+                const s = calcStats(m);
+                if (s.bal > 0) totPay += s.bal;
+                totPaid += s.paid;
+            });
+            document.getElementById('mah-sum-payable').textContent = fmt(totPay);
+            document.getElementById('mah-sum-paid').textContent = fmt(totPaid);
+            document.getElementById('mah-count-txt').textContent = `${state.mahajans.length} ${state.lang === 'bn' ? 'জন মহাজন' : 'Suppliers'}`;
+
+            const q = (document.getElementById('mah-search').value || '').toLowerCase().trim();
+            let list = state.mahajans.map(m => ({ m, s: calcStats(m) }));
+            if (q) list = list.filter(({ m }) => (m.name + ' ' + (m.para || '') + ' ' + (m.phone || '')).toLowerCase().includes(q));
+            if (mahFilter === 'payable') list = list.filter(x => x.s.bal > 0);
+            if (mahFilter === 'settled') list = list.filter(x => x.s.bal <= 0);
+            list.sort((a, b) => b.s.bal - a.s.bal);
+
+            const box = document.getElementById('mah-list');
+            if (!list.length) {
+                box.innerHTML = `<div class="t-card rounded-2xl p-8 text-center text-xs t-muted font-bold border-dashed">কোনো মহাজন পাওয়া যায়নি</div>`;
+                return;
+            }
+            box.innerHTML = list.map(({ m, s }) => `
+                <div class="t-card rounded-2xl p-3.5 space-y-2.5">
+                    <div onclick="openDetailModal('mahajan','${m.id}')" class="flex items-center justify-between gap-2.5 cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${avatarMarkup(m, 'w-11 h-11 text-sm', 'bg-indigo-500/20 text-indigo-500')}
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-bold t-text truncate">${m.name}</h4>
+                                <p class="text-[11px] t-muted truncate">${m.para || m.phone || '—'}</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-base font-extrabold ${s.bal > 0 ? 'text-indigo-500' : 'text-emerald-500'}">${fmt(Math.abs(s.bal))}</div>
+                            <div class="text-[10px] font-bold ${s.bal > 0 ? 'text-amber-500' : 'text-emerald-500'}">${s.bal > 0 ? 'দিতে হবে' : 'পরিশোধ'}</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 pt-2 border-t t-border">
+                        <button onclick="openTxModal('mahajan','${m.id}','due')" class="py-1.5 rounded-xl bg-indigo-500/15 text-indigo-500 text-[10px] font-bold">+ মাল নিলাম</button>
+                        <button onclick="openTxModal('mahajan','${m.id}','paid')" class="py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">+ টাকা দিলাম</button>
+                        <button onclick="sendWhatsAppPerson('mahajan','${m.id}')" class="py-1.5 rounded-xl bg-green-500/15 text-green-600 text-[11px] font-bold">💬 WA</button>
+                        <button onclick="openReceiptPNG('mahajan','${m.id}')" class="py-1.5 rounded-xl bg-amber-500/15 text-amber-600 text-[10px] font-bold">🧾 ভাউচার</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== ADD/EDIT PERSON & DETAIL ====================
+        function openPersonModal(kind, editId = '') {
+            document.getElementById('mp-kind').value = kind;
+            document.getElementById('mp-id').value = editId;
+            const isMah = kind === 'mahajan';
+            document.getElementById('mp-title').textContent = editId ? (isMah ? 'মহাজন এডিট' : 'খদ্দের এডিট') : (isMah ? '🚚 নতুন মহাজন' : '👤 নতুন খদ্দের');
+            if (editId) {
+                const p = (isMah ? state.mahajans : state.customers).find(x => x.id === editId);
+                document.getElementById('mp-name').value = p.name;
+                document.getElementById('mp-para').value = p.para || '';
+                document.getElementById('mp-phone').value = p.phone || '';
+                document.getElementById('mp-opening').classList.add('hidden');
+                tempPhoto = p.photo || '';
+                document.getElementById('mp-photo-prev').innerHTML = tempPhoto ? `<img src="${tempPhoto}" class="w-full h-full object-cover">` : (isMah ? '🚚' : '👤');
+            } else {
+                document.getElementById('mp-name').value = '';
+                document.getElementById('mp-para').value = '';
+                document.getElementById('mp-phone').value = '';
+                document.getElementById('mp-opening').value = '';
+                document.getElementById('mp-opening').classList.remove('hidden');
+                tempPhoto = '';
+                document.getElementById('mp-photo-prev').innerHTML = isMah ? '🚚' : '👤';
+            }
+            openModal('modal-person');
+        }
+
+        function savePersonForm(ev) {
+            ev.preventDefault();
+            const kind = document.getElementById('mp-kind').value;
+            const id = document.getElementById('mp-id').value;
+            const name = document.getElementById('mp-name').value.trim();
+            const para = document.getElementById('mp-para').value.trim();
+            const phone = document.getElementById('mp-phone').value.trim();
+            if (!name) return;
+            const arr = kind === 'mahajan' ? state.mahajans : state.customers;
+            if (id) {
+                const p = arr.find(x => x.id === id);
+                if (p) { p.name = name; p.para = para; p.phone = phone; p.photo = tempPhoto; }
+                toast('আপডেট হয়েছে');
+            } else {
+                const opening = Number(document.getElementById('mp-opening').value || 0);
+                const tx = opening > 0 ? [{ id: uid(), type: 'due', amount: opening, note: 'আগের বাকি', date: todayStr() }] : [];
+                arr.unshift({ id: uid(), name, para, phone, photo: tempPhoto, tx });
+                toast('নতুন নাম যোগ হয়েছে');
+            }
+            saveState(); closeModal('modal-person'); renderAll();
+            if (id && !document.getElementById('modal-detail').classList.contains('hidden')) openDetailModal(kind, id);
+        }
+
+        function openDetailModal(kind, id) {
+            activeDetailKind = kind; activeDetailId = id;
+            const isMah = kind === 'mahajan';
+            const p = (isMah ? state.mahajans : state.customers).find(x => x.id === id);
+            if (!p) return;
+            const s = calcStats(p);
+
+            document.getElementById('md-header').className = `${isMah ? 'hdr-mahajan' : 'hdr-theme'} text-white px-4 py-3.5 flex items-center justify-between gap-2`;
+            document.getElementById('md-avatar').innerHTML = avatarMarkup(p, 'w-10 h-10 text-sm');
+            document.getElementById('md-name').textContent = p.name;
+            document.getElementById('md-sub').textContent = [p.para, p.phone].filter(Boolean).join(' • ') || '—';
+            document.getElementById('md-call').href = p.phone ? `tel:${p.phone}` : '#';
+            document.getElementById('md-bal-lbl').textContent = isMah ? 'মহাজনকে দিতে হবে' : 'বর্তমান হিসাব';
+            document.getElementById('md-bal-val').textContent = `${fmt(Math.abs(s.bal))} ${s.bal > 0 ? 'বাকি' : 'পরিশোধ'}`;
+            document.getElementById('md-bal-val').className = `text-xl font-extrabold ${s.bal > 0 ? (isMah ? 'text-indigo-500' : 'text-red-500') : 'text-emerald-500'}`;
+
+            const bPlus = document.getElementById('md-btn-plus');
+            const bMinus = document.getElementById('md-btn-minus');
+            bPlus.textContent = isMah ? '+ মাল নিলাম' : '+ বাকি';
+            bPlus.className = `py-3 rounded-xl text-white text-sm font-bold ${isMah ? 'bg-indigo-700' : 'bg-red-600'}`;
+            bPlus.onclick = () => openTxModal(kind, id, 'due');
+            bMinus.textContent = isMah ? '+ টাকা দিলাম' : '+ জমা';
+            bMinus.onclick = () => openTxModal(kind, id, 'paid');
+
+            const sorted = [...(p.tx || [])].sort((a, b) => b.date.localeCompare(a.date));
+            document.getElementById('md-tx-list').innerHTML = sorted.length ? sorted.map(t => `
+                <div class="t-card rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold t-text">${t.note || (t.type === 'due' ? (isMah ? 'মাল নিলাম' : 'বাকি') : (isMah ? 'টাকা দিলাম' : 'জমা'))}</div>
+                        <div class="text-[10px] t-muted font-semibold">${t.date}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-extrabold ${t.type === 'due' ? (isMah ? 'text-indigo-500' : 'text-red-500') : 'text-emerald-500'}">${t.type === 'due' ? '+' : '-'}${fmt(t.amount)}</span>
+                        <button onclick="openTxModal('${kind}','${id}','${t.type}','${t.id}')" class="text-xs t-muted">✎</button>
+                        <button onclick="deleteTx('${kind}','${id}','${t.id}')" class="text-xs text-red-400">✕</button>
+                    </div>
+                </div>
+            `).join('') : `<div class="text-center text-xs t-muted py-8">কোনো লেনদেন নেই</div>`;
+            openModal('modal-detail');
+        }
+
+        function openEditActivePerson() { openPersonModal(activeDetailKind, activeDetailId); }
+        function deleteActivePerson() {
+            const isMah = activeDetailKind === 'mahajan';
+            askConfirm('মুছে ফেলবেন?', 'এই ব্যক্তির সমস্ত হিসাব চিরতরে মুছে যাবে।', () => {
+                if (isMah) state.mahajans = state.mahajans.filter(x => x.id !== activeDetailId);
+                else state.customers = state.customers.filter(x => x.id !== activeDetailId);
+                saveState(); closeModal('modal-detail'); renderAll(); toast('মুছে ফেলা হয়েছে');
+            });
+        }
+
+        // ==================== TRANSACTIONS ====================
+        function openTxModal(kind, pid, type, editId = '') {
+            document.getElementById('tx-kind').value = kind;
+            document.getElementById('tx-pid').value = pid;
+            document.getElementById('tx-type').value = type;
+            document.getElementById('tx-eid').value = editId;
+            const isMah = kind === 'mahajan';
+            const p = (isMah ? state.mahajans : state.customers).find(x => x.id === pid);
+            if (!p) return;
+            document.getElementById('tx-title').textContent = `${p.name}: ${type === 'due' ? (isMah ? '+ মাল নিলাম' : '+ বাকি') : (isMah ? '+ টাকা দিলাম' : '+ জমা')}`;
+            document.getElementById('tx-submit').className = `w-full py-3 rounded-xl text-white font-bold text-sm shadow-md ${type === 'due' ? (isMah ? 'bg-indigo-700' : 'bg-red-600') : 'bg-emerald-600'}`;
+            if (editId) {
+                const tx = p.tx.find(x => x.id === editId);
+                document.getElementById('tx-amt').value = tx.amount;
+                document.getElementById('tx-date').value = tx.date;
+                document.getElementById('tx-note').value = tx.note || '';
+            } else {
+                document.getElementById('tx-amt').value = window._calcCarry || '';
+                document.getElementById('tx-note').value = window._voiceNoteCarry || '';
+                window._calcCarry = ''; window._voiceNoteCarry = '';
+                document.getElementById('tx-date').value = todayStr();
+            }
+            openModal('modal-tx');
+        }
+
+        function saveTxForm(ev) {
+            ev.preventDefault();
+            const kind = document.getElementById('tx-kind').value;
+            const pid = document.getElementById('tx-pid').value;
+            const type = document.getElementById('tx-type').value;
+            const eid = document.getElementById('tx-eid').value;
+            const amount = Number(document.getElementById('tx-amt').value || 0);
+            const date = document.getElementById('tx-date').value || todayStr();
+            const note = document.getElementById('tx-note').value.trim();
+            if (amount <= 0) return;
+            const p = (kind === 'mahajan' ? state.mahajans : state.customers).find(x => x.id === pid);
+            if (!p) return;
+            if (eid) {
+                const tx = p.tx.find(x => x.id === eid);
+                if (tx) { tx.amount = amount; tx.date = date; tx.note = note; }
+            } else {
+                p.tx.push({ id: uid(), type, amount, date, note });
+            }
+            saveState(); closeModal('modal-tx'); renderAll();
+            if (!document.getElementById('modal-detail').classList.contains('hidden')) openDetailModal(kind, pid);
+            toast('হিসাব সেভ হয়েছে!');
+        }
+
+        function deleteTx(kind, pid, tid) {
+            const p = (kind === 'mahajan' ? state.mahajans : state.customers).find(x => x.id === pid);
+            if (!p) return;
+            p.tx = p.tx.filter(x => x.id !== tid);
+            saveState(); renderAll(); openDetailModal(kind, pid); toast('এন্ট্রি মুছে ফেলা হয়েছে');
+        }
+
+        // ==================== CASH & EXPENSES ====================
+        function setCashTypeFilter(f) {
+            cashTypeFilter = f;
+            ['all', 'sale', 'expense'].forEach(k => {
+                document.getElementById('cashf-' + k).className = k === f
+                    ? 'px-2.5 py-1 rounded-lg t-accent-bg text-[11px] font-bold'
+                    : 'px-2.5 py-1 rounded-lg t-chip text-[11px] font-bold';
+            });
+            renderCash();
+        }
+        function clearCashDate() { document.getElementById('cash-date-filter').value = ''; renderCash(); }
+        function renderCash() {
+            const today = todayStr();
+            let tSale = 0, tExp = 0, allSale = 0, allExp = 0;
+            (state.cash || []).forEach(e => {
+                const a = Number(e.amount || 0);
+                if (e.type === 'sale') { allSale += a; if (e.date === today) tSale += a; }
+                else { allExp += a; if (e.date === today) tExp += a; }
+            });
+            document.getElementById('cash-today-sale').textContent = fmt(tSale);
+            document.getElementById('cash-today-exp').textContent = fmt(tExp);
+            document.getElementById('cash-net-hand').textContent = fmt(allSale - allExp);
+
+            const fDate = document.getElementById('cash-date-filter').value;
+            let list = [...(state.cash || [])];
+            if (cashTypeFilter !== 'all') list = list.filter(e => e.type === cashTypeFilter);
+            if (fDate) list = list.filter(e => e.date === fDate);
+            list.sort((a, b) => b.date.localeCompare(a.date));
+
+            document.getElementById('cash-list').innerHTML = list.length ? list.map(e => `
+                <div class="t-card rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold t-text">${e.note || (e.type === 'sale' ? 'নগদ বিক্রি' : 'দোকান খরচ')}</div>
+                        <div class="text-[10px] t-muted font-semibold">${e.date}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-extrabold ${e.type === 'sale' ? 'text-emerald-500' : 'text-red-500'}">${e.type === 'sale' ? '+' : '-'}${fmt(e.amount)}</span>
+                        <button onclick="deleteCash('${e.id}')" class="text-xs text-red-400">✕</button>
+                    </div>
+                </div>
+            `).join('') : `<div class="t-card rounded-2xl p-6 text-center text-xs t-muted font-bold border-dashed">কোনো নগদ এন্ট্রি নেই</div>`;
+        }
+        function openCashModal(type) {
+            document.getElementById('mc-type').value = type;
+            document.getElementById('mc-title').textContent = type === 'sale' ? '+ নগদ বিক্রি' : '- দোকান খরচ';
+            document.getElementById('mc-submit').className = `w-full py-3 rounded-xl text-white font-bold text-sm ${type === 'sale' ? 'bg-emerald-600' : 'bg-red-600'}`;
+            document.getElementById('mc-amt').value = window._calcCarry || ''; window._calcCarry = '';
+            document.getElementById('mc-date').value = todayStr();
+            document.getElementById('mc-note').value = '';
+            openModal('modal-cash');
+        }
+        function saveCashForm(ev) {
+            ev.preventDefault();
+            const type = document.getElementById('mc-type').value;
+            const amount = Number(document.getElementById('mc-amt').value || 0);
+            const date = document.getElementById('mc-date').value || todayStr();
+            const note = document.getElementById('mc-note').value.trim();
+            if (amount <= 0) return;
+            state.cash.unshift({ id: uid(), type, amount, date, note });
+            saveState(); closeModal('modal-cash'); renderCash(); toast('সেভ হয়েছে!');
+        }
+        function deleteCash(id) { state.cash = state.cash.filter(x => x.id !== id); saveState(); renderCash(); toast('মুছে ফেলা হয়েছে'); }
+
+        // ==================== REPORTS & WEEKLY REMINDER ====================
+        function changeReminderDay(v) {
+            state.settings.reminderDay = Number(v || 0); saveState(); renderReports(); toast('রিমাইন্ডারের দিন আপডেট হয়েছে');
+        }
+        function sendWeeklyReminder(cid) {
+            if (!Array.isArray(state.settings.remSentIds)) state.settings.remSentIds = [];
+            if (!state.settings.remSentIds.includes(cid)) state.settings.remSentIds.push(cid);
+            saveState(); renderReports();
+            sendWhatsAppPerson('customer', cid);
+        }
+        function renderReports() {
+            let totDue = 0, totCol = 0, netCash = 0, totMah = 0;
+            state.customers.forEach(c => { const s = calcStats(c); if (s.bal > 0) totDue += s.bal; totCol += s.paid; });
+            state.mahajans.forEach(m => { const s = calcStats(m); if (s.bal > 0) totMah += s.bal; });
+            state.cash.forEach(e => { netCash += e.type === 'sale' ? Number(e.amount || 0) : -Number(e.amount || 0); });
+
+            document.getElementById('rep-udhaar').textContent = fmt(totDue);
+            document.getElementById('rep-collect').textContent = fmt(totCol);
+            document.getElementById('rep-cash').textContent = fmt(netCash);
+            document.getElementById('rep-mah').textContent = fmt(totMah);
+
+            const mx = Math.max(totDue, totCol, 1);
+            document.getElementById('rep-bar-chart').innerHTML = `
+                <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span class="text-red-500">মোট বাকি (Due)</span><span class="t-text">${fmt(totDue)}</span></div>
+                    <div class="w-full h-3 t-chip rounded-full overflow-hidden"><div class="h-full bg-red-600 rounded-full" style="width:${Math.round((totDue / mx) * 100)}%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span class="text-emerald-500">মোট আদায় (Collection)</span><span class="t-text">${fmt(totCol)}</span></div>
+                    <div class="w-full h-3 t-chip rounded-full overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width:${Math.round((totCol / mx) * 100)}%"></div></div>
+                </div>
+            `;
+
+            const dues = state.customers.map(c => ({ c, s: calcStats(c) })).filter(x => x.s.bal > 0).sort((a, b) => b.s.bal - a.s.bal);
+            document.getElementById('rep-top5').innerHTML = dues.slice(0, 5).length ? dues.slice(0, 5).map(({ c, s }, idx) => `
+                <div onclick="switchTab('khata'); setKhataMode('customer'); openDetailModal('customer','${c.id}')" class="flex items-center justify-between p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 cursor-pointer">
+                    <span class="text-xs font-bold t-text">${idx + 1}. ${c.name}</span>
+                    <span class="text-xs font-extrabold text-red-500">${fmt(s.bal)}</span>
+                </div>
+            `).join('') : `<div class="text-xs t-muted">কোনো বাকি নেই</div>`;
+
+            const dIdx = Number(state.settings.reminderDay || 0);
+            document.getElementById('rep-rem-day').value = String(dIdx);
+            document.getElementById('weekly-day-sub').textContent = state.lang === 'bn' ? DAY_NAMES_BN[dIdx] : DAY_NAMES_EN[dIdx];
+            const sentArr = state.settings.remSentIds || [];
+            document.getElementById('weekly-queue').innerHTML = dues.length ? dues.map(({ c, s }) => {
+                const isSent = sentArr.includes(c.id);
+                return `
+                <div class="flex items-center justify-between p-2.5 rounded-xl t-subtle">
+                    <div>
+                        <div class="text-xs font-bold t-text flex items-center gap-1.5">
+                            <span>${c.name}</span>
+                            ${isSent ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 text-[9px] font-bold">✓ পাঠানো হয়েছে</span>` : ''}
+                        </div>
+                        <div class="text-xs font-extrabold text-red-500">${fmt(s.bal)} বাকি</div>
+                    </div>
+                    <button onclick="sendWeeklyReminder('${c.id}')" class="px-3 py-1.5 rounded-xl bg-green-600 text-white text-xs font-bold">💬 WhatsApp পাঠান</button>
+                </div>`;
+            }).join('') : `<div class="text-xs t-muted">সবাই পরিশোধ করেছে!</div>`;
+        }
+
+        // ==================== CARD & UPI QR ====================
+        function renderQRInto(container, size) {
+            container.innerHTML = '';
+            if (!state.shop.upi) {
+                container.innerHTML = `<div class="text-xs text-slate-500 font-semibold">UPI ID সেভ করলে এখানে স্ক্যান করার QR তৈরি হবে</div>`;
+                return;
+            }
+            const upiUri = `upi://pay?pa=${encodeURIComponent(state.shop.upi)}&pn=${encodeURIComponent(state.shop.nameEn)}&cu=INR`;
+            try {
+                if (typeof QRCode !== 'undefined') {
+                    const wrap = document.createElement('div');
+                    container.appendChild(wrap);
+                    new QRCode(wrap, { text: upiUri, width: size, height: size });
+                } else {
+                    container.innerHTML = `<svg class="w-24 h-24 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg><div class="text-xs font-bold text-slate-800 mt-1">${state.shop.upi}</div>`;
+                }
+            } catch (e) {
+                container.innerHTML = `<div class="text-xs font-bold text-slate-800">${state.shop.upi}</div>`;
+            }
+        }
+        function renderCardTab() {
+            document.getElementById('vc-bn').textContent = state.shop.nameBn;
+            document.getElementById('vc-en').textContent = state.shop.nameEn;
+            document.getElementById('vc-owner').textContent = `প্রোঃ ${state.shop.owner}`;
+            document.getElementById('vc-phone').textContent = `📞 ${state.shop.phone}`;
+            document.getElementById('vc-addr').textContent = `📍 ${state.shop.address}`;
+            document.getElementById('card-upi-in').value = state.shop.upi || '';
+            renderQRInto(document.getElementById('upi-qr-box'), 155);
+        }
+        function saveCardUpi() { state.shop.upi = document.getElementById('card-upi-in').value.trim(); saveState(); renderCardTab(); toast('UPI ID সেভ হয়েছে'); }
+        function openFullscreenQR() {
+            if (!state.shop.upi) return toast('আগে UPI ID সেভ করুন');
+            document.getElementById('fqr-shop').textContent = `${state.shop.nameBn} (${state.shop.nameEn})`;
+            document.getElementById('fqr-upi').textContent = state.shop.upi;
+            renderQRInto(document.getElementById('fqr-box'), 220);
+            openModal('modal-fullqr');
+        }
+        function copyUpiId() {
+            if (!state.shop.upi) return toast('আগে UPI ID সেভ করুন');
+            const ta = document.createElement('textarea'); ta.value = state.shop.upi;
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            toast('UPI ID কপি হয়েছে!');
+        }
+        function shareVisitingCardWA() {
+            const msg = `*${state.shop.nameBn} (${state.shop.nameEn})*\nপ্রোঃ ${state.shop.owner}\n📞 ${state.shop.phone}\n📍 ${state.shop.address}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        function downloadVisitingCardPNG() {
+            const c = document.createElement('canvas'); c.width = 900; c.height = 520;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = THEME_META[state.theme]?.color || '#047857'; ctx.fillRect(0, 0, 900, 520);
+            ctx.fillStyle = '#f59e0b'; ctx.fillRect(0, 0, 900, 14);
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 54px sans-serif'; ctx.fillText(state.shop.nameBn, 50, 140);
+            ctx.fillStyle = '#fde68a'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(state.shop.nameEn, 50, 190);
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px sans-serif'; ctx.fillText(`প্রোঃ ${state.shop.owner}`, 50, 290);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '26px sans-serif'; ctx.fillText(`Phone / WA: ${state.shop.phone}`, 50, 345);
+            ctx.fillStyle = '#e2e8f0'; ctx.font = '23px sans-serif'; ctx.fillText(state.shop.address, 50, 400);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '18px sans-serif'; ctx.fillText(`Digital Khata by ${state.dev.name}`, 50, 480);
+            const a = document.createElement('a'); a.download = 'sopon-modikhana-card.png'; a.href = c.toDataURL('image/png'); a.click();
+        }
+
+        // ==================== PAKA BILL / VOUCHER PNG ====================
+        function openReceiptPNG(kind, pid) {
+            receiptKind = kind; receiptPid = pid;
+            const isMah = kind === 'mahajan';
+            const p = (isMah ? state.mahajans : state.customers).find(x => x.id === pid);
+            if (!p) return;
+            const s = calcStats(p);
+            const c = document.getElementById('receipt-canvas'); c.width = 720; c.height = 920;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 720, 920);
+            ctx.fillStyle = isMah ? '#1e3a8a' : (THEME_META[state.theme]?.color || '#047857'); ctx.fillRect(0, 0, 720, 170);
+            ctx.fillStyle = '#f59e0b'; ctx.fillRect(0, 170, 720, 8);
+
+            ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif';
+            ctx.fillText(`${state.shop.nameBn} (${state.shop.nameEn})`, 360, 62);
+            ctx.fillStyle = '#fde68a'; ctx.font = 'bold 21px sans-serif';
+            ctx.fillText(`প্রোঃ ${state.shop.owner} • ${state.shop.phone}`, 360, 105);
+            ctx.fillStyle = '#e2e8f0'; ctx.font = '17px sans-serif';
+            ctx.fillText(state.shop.address, 360, 142);
+
+            ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 24px sans-serif';
+            ctx.fillText(`${isMah ? 'মহাজন' : 'খদ্দের'}: ${p.name}`, 45, 225);
+            ctx.fillStyle = '#475569'; ctx.font = '18px sans-serif'; ctx.fillText(p.para || '', 45, 255);
+            ctx.textAlign = 'right'; ctx.fillText(`তারিখ: ${todayStr()}`, 675, 225);
+
+            ctx.fillStyle = '#f1f5f9'; ctx.fillRect(45, 285, 630, 42);
+            ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('তারিখ', 60, 312); ctx.fillText('বিবরণ', 200, 312);
+            ctx.textAlign = 'right'; ctx.fillText('টাকা', 660, 312);
+
+            const last5 = [...(p.tx || [])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+            let y = 360;
+            last5.forEach(t => {
+                ctx.textAlign = 'left'; ctx.fillStyle = '#475569'; ctx.font = '17px sans-serif'; ctx.fillText(t.date, 60, y);
+                ctx.fillStyle = '#0f172a'; ctx.fillText((t.note || (t.type === 'due' ? 'বাকি' : 'জমা')).slice(0, 26), 200, y);
+                ctx.textAlign = 'right'; ctx.font = 'bold 18px sans-serif';
+                ctx.fillStyle = t.type === 'due' ? '#dc2626' : '#059669';
+                ctx.fillText(`${t.type === 'due' ? '+' : '-'}${fmt(t.amount)}`, 660, y);
+                y += 42;
+            });
+
+            ctx.fillStyle = isMah ? '#eef2ff' : '#fef2f2'; ctx.fillRect(45, 610, 630, 110);
+            ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(isMah ? 'মোট বকেয়া:' : 'বর্তমান বাকি:', 75, 675);
+            ctx.textAlign = 'right'; ctx.fillStyle = isMah ? '#1e3a8a' : '#dc2626'; ctx.font = 'bold 38px sans-serif';
+            ctx.fillText(fmt(Math.max(0, s.bal)), 645, 678);
+
+            if (state.shop.upi) {
+                ctx.textAlign = 'center'; ctx.fillStyle = '#047857'; ctx.font = 'bold 20px sans-serif';
+                ctx.fillText(`UPI ID: ${state.shop.upi}`, 360, 775);
+            }
+            ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '18px sans-serif';
+            ctx.fillText(`Digital Khata by ${state.dev.name}`, 360, 870);
+            openModal('modal-receipt');
+        }
+        function downloadReceiptPNG() {
+            const a = document.createElement('a'); a.download = `sopon-bill-${todayStr()}.png`;
+            a.href = document.getElementById('receipt-canvas').toDataURL('image/png'); a.click();
+        }
+
+        // ==================== WHATSAPP ====================
+        function sendWhatsAppPerson(kind, pid) {
+            const isMah = kind === 'mahajan';
+            const p = (isMah ? state.mahajans : state.customers).find(x => x.id === pid);
+            if (!p) return;
+            const s = calcStats(p);
+            const upiLine = (!isMah && state.shop.upi) ? `\nUPI ID: ${state.shop.upi}` : '';
+            const msg = isMah
+                ? `নমস্কার ${p.name},\n*${state.shop.nameBn}* থেকে হিসাব:\n• মোট মাল: ${fmt(s.due)}\n• দিয়েছি: ${fmt(s.paid)}\n• বাকি: *${fmt(Math.max(0, s.bal))}*\n— ${state.shop.owner} (${state.shop.phone})`
+                : (state.lang === 'bn'
+                    ? `আসসালামু আলাইকুম ${p.name},\n*${state.shop.nameBn}*-এ আপনার বর্তমান বাকি *${fmt(Math.max(0, s.bal))}*।${upiLine}\nধন্যবাদ — ${state.shop.owner} (${state.shop.phone})`
+                    : `Hello ${p.name},\nYour current due at *${state.shop.nameEn}* is *${fmt(Math.max(0, s.bal))}*.${upiLine}\nThank you — ${state.shop.owner} (${state.shop.phone})`);
+            const ph = (p.phone || '').replace(/\D/g, '');
+            window.open(ph.length >= 10 ? `https://wa.me/91${ph.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // ==================== SMART CALCULATOR ====================
+        function openCalcModal() { openModal('modal-calc'); }
+        function calcTap(k) {
+            if (k === 'C') calcExpr = '';
+            else if (k === 'B') calcExpr = calcExpr.slice(0, -1);
+            else if (k === '=') {
+                try { calcExpr = String(Math.round(Function('"use strict";return (' + (calcExpr || '0') + ')')() * 100) / 100); }
+                catch (e) { calcExpr = '0'; }
+            } else calcExpr += k;
+            document.getElementById('calc-expr').textContent = calcExpr;
+            document.getElementById('calc-disp').textContent = calcExpr || '0';
+        }
+        function applyCalcTo(target) {
+            const v = Number(calcExpr || 0);
+            if (!v || isNaN(v)) return toast('আগে সঠিক অঙ্ক হিসাব করুন');
+            window._calcCarry = v; closeModal('modal-calc');
+            if (target === 'cash') { switchTab('cash'); openCashModal('sale'); }
+            else {
+                const c = state.customers[0];
+                if (!c) return toast('আগে একটি খদ্দের যোগ করুন');
+                openTxModal('customer', c.id, target);
+            }
+        }
+
+        // ==================== VOICE REPORT (8 PM AUTO) & VOICE AGENT ====================
+        function buildVoiceReport() {
+            let totDue = 0, todaySale = 0, totMah = 0;
+            const lines = [];
+            state.customers.forEach(c => {
+                const s = calcStats(c);
+                if (s.bal > 0) { totDue += s.bal; lines.push(`${c.name}-এর কাছে ${s.bal} টাকা বাকি।`); }
+            });
+            state.cash.forEach(e => { if (e.type === 'sale' && e.date === todayStr()) todaySale += Number(e.amount || 0); });
+            state.mahajans.forEach(m => { const s = calcStats(m); if (s.bal > 0) totMah += s.bal; });
+            return `আসসালামু আলাইকুম স্বপন ভাই, আপনার আজকের হিসাব শুনে নিন। খদ্দেরের কাছে মোট বাকি আছে ${totDue} টাকা। আজকের নগদ বিক্রি ${todaySale} টাকা। মহাজনকে মোট দিতে হবে ${totMah} টাকা। ${lines.join(' ')} ধন্যবাদ স্বপন ভাই।`;
+        }
+        function openVoiceReportModal() {
+            currentVoiceText = buildVoiceReport();
+            document.getElementById('vr-text').textContent = currentVoiceText;
+            openModal('modal-voice-rep'); speakReport();
+        }
+        function speakReport() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(currentVoiceText);
+                u.lang = 'bn-IN'; u.rate = 0.92;
+                const v = window.speechSynthesis.getVoices().find(x => x.lang && (x.lang.includes('bn-IN') || x.lang.includes('bn-BD')));
+                if (v) u.voice = v;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+        function stopVoiceReport() {
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            closeModal('modal-voice-rep');
+        }
+        function check8PMVoice() {
+            if (!state.settings.autoVoice8pm) return;
+            const now = new Date();
+            if (now.getHours() === 20 && now.getMinutes() === 0 && state.settings.lastAutoVoiceDate !== todayStr()) {
+                state.settings.lastAutoVoiceDate = todayStr(); saveState(); openVoiceReportModal();
+            }
+        }
+
+        function openVoiceEntryModal() {
+            document.getElementById('ve-msg').textContent = 'উদাহরণ: "রহিম ৫০০ টাকা বাকি চাল" বা "করিম ২০০ টাকা জমা"';
+            document.getElementById('ve-text-in').value = '';
+            openModal('modal-voice-entry');
+        }
+        function parseVoiceCommand(raw) {
+            const txt = (raw || '').trim(); if (!txt) return toast('কিছু লিখুন বা বলুন');
+            const clean = txt.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+            const numM = clean.match(/\d+/);
+            const amt = numM ? Number(numM[0]) : 0;
+            const isPaid = /জমা|joma|paid/i.test(clean);
+            const cust = state.customers.find(c => clean.toLowerCase().includes(c.name.split(' ')[0].toLowerCase())) || state.customers[0];
+            if (!cust || amt <= 0) return toast('নাম ও টাকার অঙ্ক সঠিকভাবে পাওয়া যায়নি');
+            window._calcCarry = amt; window._voiceNoteCarry = txt;
+            closeModal('modal-voice-entry');
+            openTxModal('customer', cust.id, isPaid ? 'paid' : 'due');
+        }
+        function startVoiceEntry() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { document.getElementById('ve-msg').textContent = 'মাইক সাপোর্ট নেই—নিচের ঘরে লিখে টেস্ট করুন।'; return; }
+            const rec = new SR(); rec.lang = state.lang === 'bn' ? 'bn-IN' : 'en-IN';
+            document.getElementById('ve-msg').textContent = 'শুনছি... এখন বলুন';
+            rec.onresult = ev => {
+                const raw = (ev.results[0][0].transcript || '').trim();
+                document.getElementById('ve-msg').textContent = `"${raw}"`;
+                parseVoiceCommand(raw);
+            };
+            rec.onerror = () => { document.getElementById('ve-msg').textContent = 'মাইক পারমিশন নেই—নিচের ঘরে লিখে এন্ট্রি করুন।'; };
+            try { rec.start(); } catch (e) {}
+        }
+
+        // ==================== SETTINGS, PIN, BACKUP, DEV ====================
+        function renderSettings() {
+            document.getElementById('set-bn').value = state.shop.nameBn;
+            document.getElementById('set-en').value = state.shop.nameEn;
+            document.getElementById('set-owner').value = state.shop.owner;
+            document.getElementById('set-phone').value = state.shop.phone;
+            document.getElementById('set-addr').value = state.shop.address;
+            document.getElementById('set-upi').value = state.shop.upi || '';
+            document.getElementById('set-auto-voice').checked = !!state.settings.autoVoice8pm;
+            document.getElementById('set-pin-on').checked = !!state.settings.pinEnabled;
+            document.getElementById('set-sync-code').value = state.settings.syncCode || 'SOPON-MODIKHANA-91723';
+            document.getElementById('dev-name-txt').textContent = state.dev.name;
+            document.getElementById('dev-wa-txt').textContent = state.dev.whatsapp ? `WhatsApp: ${state.dev.whatsapp}` : '';
+            applyTheme(state.theme || 'emerald', false);
+        }
+        function saveShopProfile() {
+            state.shop.nameBn = document.getElementById('set-bn').value.trim() || 'স্বপন মুদিখানা';
+            state.shop.nameEn = document.getElementById('set-en').value.trim() || 'Sopon Modikhana';
+            state.shop.owner = document.getElementById('set-owner').value.trim() || 'Bahauddin Sekh';
+            state.shop.phone = document.getElementById('set-phone').value.trim();
+            state.shop.address = document.getElementById('set-addr').value.trim();
+            state.shop.upi = document.getElementById('set-upi').value.trim();
+            saveState(); renderAll(); toast('দোকানের তথ্য সেভ হয়েছে!');
+        }
+        function saveVoiceSettings() {
+            state.settings.autoVoice8pm = document.getElementById('set-auto-voice').checked;
+            saveState(); toast('সেটিং আপডেট হয়েছে');
+        }
+        function togglePinSetting() {
+            const on = document.getElementById('set-pin-on').checked;
+            if (on && !state.settings.pinCode) { openSetPinModal(); return; }
+            state.settings.pinEnabled = on; saveState();
+        }
+        function openSetPinModal() {
+            pinMode = 'set'; pinBuf = '';
+            document.getElementById('pin-sub').textContent = 'নতুন ৪ সংখ্যার PIN দিন';
+            renderPinDots(); document.getElementById('pin-overlay').classList.remove('hidden');
+        }
+        function renderPinDots() {
+            [...document.getElementById('pin-dots').children].forEach((d, i) => {
+                d.className = `w-3.5 h-3.5 rounded-full border-2 border-white ${i < pinBuf.length ? 'bg-white' : ''}`;
+            });
+        }
+        function pinKey(k) {
+            if (k === 'C') pinBuf = '';
+            else if (k === 'B') pinBuf = pinBuf.slice(0, -1);
+            else if (pinBuf.length < 4) pinBuf += k;
+            renderPinDots();
+            if (pinBuf.length === 4) {
+                if (pinMode === 'set') {
+                    state.settings.pinCode = pinBuf; state.settings.pinEnabled = true;
+                    saveState(); document.getElementById('pin-overlay').classList.add('hidden');
+                    renderSettings(); toast('PIN সেট হয়েছে!');
+                } else if (pinBuf === state.settings.pinCode) {
+                    document.getElementById('pin-overlay').classList.add('hidden');
+                } else { pinBuf = ''; renderPinDots(); toast('ভুল PIN!'); }
+            }
+        }
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.download = `sopon-khata-backup-${todayStr()}.json`;
+            a.href = URL.createObjectURL(blob); a.click(); toast('ব্যাকআপ ডাউনলোড হয়েছে');
+        }
+        function importBackupJSON(ev) {
+            const f = ev.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = e => {
+                try { state = Object.assign(getInitialState(), JSON.parse(e.target.result)); saveState(); applyTheme(state.theme || 'emerald', false); renderAll(); toast('ব্যাকআপ রিস্টোর সফল!'); }
+                catch (err) { toast('ভুল JSON ফাইল'); }
+            };
+            r.readAsText(f);
+        }
+        function confirmClearDemo() {
+            askConfirm('নতুন খাতা শুরু?', 'সব ডেমো ডাটা মুছে যাবে। আপনি কি নিশ্চিত?', () => {
+                state.customers = []; state.mahajans = []; state.cash = [];
+                saveState(); renderAll(); toast('নতুন খাতা শুরু হয়েছে');
+            });
+        }
+        function openDevEditModal() {
+            document.getElementById('dev-in-name').value = state.dev.name;
+            document.getElementById('dev-in-wa').value = state.dev.whatsapp || '';
+            openModal('modal-dev');
+        }
+        function saveDevBranding() {
+            state.dev.name = document.getElementById('dev-in-name').value.trim() || 'NUR SSK • Noori Bazaar Online';
+            state.dev.whatsapp = document.getElementById('dev-in-wa').value.trim();
+            saveState(); closeModal('modal-dev'); renderSettings(); toast('আপডেট হয়েছে');
+        }
+        function contactDevWA() {
+            const ph = (state.dev.whatsapp || '').replace(/\D/g, '');
+            const msg = `হ্যালো ${state.dev.name}, আমি স্বপন মুদিখানার মতো একটি ডিজিটাল খাতা অ্যাপ বানাতে চাই।`;
+            window.open(ph.length >= 10 ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        function saveSyncCode() {
+            state.settings.syncCode = document.getElementById('set-sync-code').value.trim() || 'SOPON-MODIKHANA-91723';
+            saveState();
+            if (typeof window.initCloudSync === 'function') window.initCloudSync();
+            toast('Sync Code সেভ হয়েছে');
+        }
+        function triggerManualSync() {
+            if (typeof window.pushToCloud === 'function') window.pushToCloud();
+            toast('ক্লাউড সিঙ্ক চেষ্টা করা হচ্ছে...');
+        }
+
+        function renderAll() {
+            applyLanguage();
+            renderCustomers();
+            renderMahajans();
+            if (activeTab === 'cash') renderCash();
+            if (activeTab === 'report') renderReports();
+            if (activeTab === 'card') renderCardTab();
+            if (activeTab === 'settings') renderSettings();
+        }
+
+        // INSTANT BOOT (ZERO BLOCKERS)
+        loadState();
+        applyTheme(state.theme || 'emerald', false);
+        renderAll();
+        updateInstallButtonsVisibility();
+        if (state.settings.pinEnabled && state.settings.pinCode) {
+            pinMode = 'unlock'; pinBuf = '';
+            document.getElementById('pin-overlay').classList.remove('hidden');
+        } else if (!isRunningStandalone() && !state.settings.installDismissed) {
+            setTimeout(() => openInstallModal(), 500);
+        }
+        setInterval(check8PMVoice, 30000);
+    </script>
+
+    <!-- ==================== SAFE BACKGROUND FIREBASE CLOUD SYNC ==================== -->
+    <script type="module">
+        let db = null, user = null, unsub = null;
+
+        function setSyncUI(live, label) {
+            const dot = document.getElementById('hdr-sync-dot');
+            const txt = document.getElementById('hdr-sync-text');
+            const badge = document.getElementById('set-sync-badge');
+            if (dot) dot.className = `w-1.5 h-1.5 rounded-full ${live ? 'bg-emerald-300' : 'bg-amber-300'}`;
+            if (txt) txt.textContent = live ? 'Live' : 'Offline';
+            if (badge) {
+                badge.textContent = label;
+                badge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${live ? 'bg-emerald-500/20 text-emerald-500' : 'bg-amber-500/20 text-amber-600'}`;
+            }
+        }
+
+        window.initCloudSync = async function () {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    setSyncUI(false, 'লোকাল সেভ');
+                    return;
+                }
+                const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'sopon-modikhana';
+
+                const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+                ]);
+
+                const app = initializeApp(cfg);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    user = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    user = cred.user;
+                }
+
+                const code = (window.soponState?.settings?.syncCode || 'SOPON-MODIKHANA-91723').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sopon_shops', code);
+
+                window.pushToCloud = async function () {
+                    if (!db || !user) return;
+                    try {
+                        window._lastPush = Date.now();
+                        await setDoc(ref, { payload: JSON.stringify(window.soponState), ts: window._lastPush }, { merge: true });
+                        setSyncUI(true, 'লাইভ সিঙ্ক চালু');
+                    } catch (e) { setSyncUI(false, 'লোকাল সেভ'); }
+                };
+
+                if (unsub) unsub();
+                unsub = onSnapshot(ref, (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        if (d && d.payload && (!window._lastPush || (d.ts || 0) > window._lastPush)) {
+                            window.applyCloudData(JSON.parse(d.payload));
+                        }
+                    } else {
+                        window.pushToCloud();
+                    }
+                    setSyncUI(true, 'লাইভ সিঙ্ক চালু');
+                }, () => setSyncUI(false, 'লোকাল সেভ'));
+            } catch (e) { setSyncUI(false, 'লোকাল সেভ'); }
+        };
+
+        setTimeout(() => window.initCloudSync(), 300);
+    </script>
+</body>
+</html>
