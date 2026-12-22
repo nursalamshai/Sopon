@@ -1,0 +1,24 @@
+{
+  "name": "স্বপন মুদিখানা | Sopon Modikhana",
+  "short_name": "স্বপন মুদিখানা",
+  "description": "ডিজিটাল খাতা, বাকি-জমা ও পিকু AI সহকারীসহ স্বপন মুদিখানা অ্যাপ",
+  "start_url": "./index.html?v=2",
+  "display": "standalone",
+  "background_color": "#047857",
+  "theme_color": "#047857",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
